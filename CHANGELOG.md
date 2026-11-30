@@ -2,6 +2,10 @@
 
 Alle relevanten Aenderungen an der MOVIN Website werden in dieser Datei dokumentiert.
 
+## [1.1.56] - 2026-11-30
+
+- Moritz Kohl und Anna Weisbrod nach Kundenbestaetigung dem Standortteam Lorettoberg zugeordnet, mit den bereits abgestimmten Portraets und Fachgebieten.
+
 ## [1.1.55] - 2026-11-30
 
 - Moritz Kohl (Schulter / Fuss / Knie) und Anna Weisbrod (Fuss / Knie / Huefte) in die allgemeine Teamuebersicht aufgenommen. Standortzuordnung folgt nach Kundenrueckmeldung.

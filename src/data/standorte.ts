@@ -159,6 +159,18 @@ export const standorteData: Record<string, Standort> = {
         spec: 'Leitung / Hüfte / Rücken / Knie'
       },
       {
+        name: 'Moritz Kohl',
+        role: 'Physiotherapeut',
+        image: '/images/team-uniform/moritz-kohl.webp',
+        spec: 'Schulter / Fuß / Knie'
+      },
+      {
+        name: 'Anna Weisbrod',
+        role: 'Physiotherapeutin',
+        image: '/images/team-uniform/anna-weisbrod.webp',
+        spec: 'Fuß / Knie / Hüfte'
+      },
+      {
         name: 'Jonas Wolfert',
         role: 'Physiotherapeut',
         image: '/images/team-uniform/jonas-wolfert.webp',
