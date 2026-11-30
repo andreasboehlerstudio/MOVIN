@@ -15,7 +15,9 @@ const teamCutoutPreviewByImage: Record<string, string> = {
   '/images/team-uniform/jana-zuege.webp': '/images/team-cutouts-polished-bottom/jana-zuege.webp',
   '/images/team-uniform/claudia-andrich.webp': '/images/team-cutouts-hr-safe/claudia-andrich.webp',
   '/images/team-uniform/lina-haberstroh.webp': '/images/team-cutouts-selected/lina-haberstroh.webp',
-  '/images/team-uniform/mareike-strittmatter.webp': '/images/team-cutouts-polished-bottom/mareike-strittmatter.webp',
+  '/images/team-uniform/mareike-strittmatter-20261130.webp': '/images/team-cutouts-polished-bottom/mareike-strittmatter-20261130.webp',
+  '/images/team-uniform/moritz-kohl.webp': '/images/team-cutouts-polished-bottom/moritz-kohl.webp',
+  '/images/team-uniform/anna-weisbrod.webp': '/images/team-cutouts-polished-bottom/anna-weisbrod.webp',
   '/images/team-uniform/jonas-wolfert.webp': '/images/team-cutouts-polished-bottom/jonas-wolfert.webp',
   '/images/team-uniform/olga-schmidt.webp': '/images/team-cutouts-hr-safe/olga-schmidt.webp',
   '/images/team-uniform/senka-dizdarevic.webp': '/images/team-cutouts-selected/senka-dizdarevic.webp',
@@ -454,7 +456,21 @@ export default function UeberUns() {
                 category: 'Physiotherapie',
                 role: 'Physiotherapeutin B.Sc.',
                 spec: 'Hüfte / Rücken / Knie',
-                image: '/images/team-uniform/mareike-strittmatter.webp'
+                image: '/images/team-uniform/mareike-strittmatter-20261130.webp'
+              },
+              {
+                name: 'Moritz Kohl',
+                category: 'Physiotherapie',
+                role: 'Physiotherapeut',
+                spec: 'Schulter / Fuß / Knie',
+                image: '/images/team-uniform/moritz-kohl.webp'
+              },
+              {
+                name: 'Anna Weisbrod',
+                category: 'Physiotherapie',
+                role: 'Physiotherapeutin',
+                spec: 'Fuß / Knie / Hüfte',
+                image: '/images/team-uniform/anna-weisbrod.webp'
               },
               {
                 name: 'Jonas Wolfert',

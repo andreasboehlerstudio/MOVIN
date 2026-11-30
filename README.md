@@ -17,14 +17,20 @@ Die Seite ist als moderne React/Vite-Anwendung aufgebaut und verbindet klassisch
 
 ## Aktueller Stand
 
-- Aktuelle Version: `1.1.54`
-- Letzter Release-Tag: `v1.1.54`
+- Aktuelle Version: `1.1.55`
+- Letzter Release-Tag: `v1.1.55`
 - Branch: `main`
 - Projektstatus: Production
 
 ## Changelog
 
 Das vollstaendige Changelog liegt in [CHANGELOG.md](./CHANGELOG.md).
+
+### [1.1.55] - 2026-11-30
+
+- Moritz Kohl und Anna Weisbrod zur Teamseite hinzugefuegt; ihre Standortzuordnung ist noch offen.
+- Mareike Strittmatters Foto auf Team- und bisherigen Standortseiten ersetzt.
+- Einheitliche, quadratische WebP-Portraets im vorhandenen MOVIN-Hintergrundstil eingebunden.
 
 ### [1.1.54] - 2026-10-26
 

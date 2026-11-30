@@ -2,6 +2,13 @@
 
 Alle relevanten Aenderungen an der MOVIN Website werden in dieser Datei dokumentiert.
 
+## [1.1.55] - 2026-11-30
+
+- Moritz Kohl (Schulter / Fuss / Knie) und Anna Weisbrod (Fuss / Knie / Huefte) in die allgemeine Teamuebersicht aufgenommen. Standortzuordnung folgt nach Kundenrueckmeldung.
+- Neues Portraet von Mareike Strittmatter auf der Teamseite sowie bei Lorettoberg und Europa-Park Rust eingebunden.
+- Drei Portraets als quadratische, weboptimierte WebP-Dateien und Freisteller im vorhandenen MOVIN-Bildstil aufbereitet; bisherige Bilddateien als Rueckfalloption erhalten.
+- Sitemap-Aktualisierungsdaten fuer die betroffenen Team- und Standortseiten erneuert.
+
 ## [1.1.54] - 2026-10-26
 
 - Responsive Funktionskarten der MOVIN App korrigiert: Titel und Schlagwoerter umbrechen auf schmalen Displays ohne Ueberlappung; Abstaende und Icons passen sich kleinen Smartphones an.

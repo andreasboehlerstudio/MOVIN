@@ -155,7 +155,7 @@ export const standorteData: Record<string, Standort> = {
       {
         name: 'Mareike Strittmatter',
         role: 'Physiotherapeutin B.Sc.',
-        image: '/images/team-uniform/mareike-strittmatter.webp',
+        image: '/images/team-uniform/mareike-strittmatter-20261130.webp',
         spec: 'Leitung / Hüfte / Rücken / Knie'
       },
       {
@@ -495,7 +495,7 @@ export const standorteData: Record<string, Standort> = {
       {
         name: 'Mareike Strittmatter',
         role: 'Physiotherapeutin B.Sc.',
-        image: '/images/team-uniform/mareike-strittmatter.webp',
+        image: '/images/team-uniform/mareike-strittmatter-20261130.webp',
         spec: 'Hüfte / Rücken / Knie'
       },
       {
