@@ -21,7 +21,7 @@ export default function AcademyBooklet() {
   const [useSpreads, setUseSpreads] = useState(() => window.matchMedia(spreadMediaQuery).matches);
   const [zoomPage, setZoomPage] = useState<number | null>(null);
   const zoomDialog = useRef<HTMLDialogElement>(null);
-  const touchOrigin = useRef<{ x: number; y: number } | null>(null);
+  const touchOrigin = useRef<{ x: number; y: number; page: number | null } | null>(null);
   const lastSwipe = useRef(-Infinity);
 
   useEffect(() => {
@@ -58,12 +58,23 @@ export default function AcademyBooklet() {
     }
   }
 
-  function startSwipe(event: TouchEvent<HTMLDivElement>) {
+  function startTouch(event: TouchEvent<HTMLDivElement>) {
+    if (event.touches.length !== 1) {
+      touchOrigin.current = null;
+      return;
+    }
     const touch = event.touches[0];
-    touchOrigin.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+    const pageButton = event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>('[data-booklet-page]')
+      : null;
+    touchOrigin.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      page: pageButton ? Number(pageButton.dataset.bookletPage) : null,
+    };
   }
 
-  function endSwipe(event: TouchEvent<HTMLDivElement>) {
+  function endTouch(event: TouchEvent<HTMLDivElement>) {
     const start = touchOrigin.current;
     const touch = event.changedTouches[0];
     touchOrigin.current = null;
@@ -74,6 +85,8 @@ export default function AcademyBooklet() {
     if (Math.abs(x) > 48 && Math.abs(x) > 1.4 * Math.abs(y)) {
       lastSwipe.current = performance.now();
       turnPage(x < 0 ? 1 : -1);
+    } else if (start.page !== null && Math.abs(x) < 10 && Math.abs(y) < 10) {
+      setZoomPage(start.page);
     }
   }
 
@@ -141,14 +154,15 @@ export default function AcademyBooklet() {
             <div
               className="flex min-w-0 justify-center gap-1 rounded-2xl bg-slate-100 p-2 sm:gap-2 sm:p-4 dark:bg-slate-900"
               style={{ touchAction: 'pan-y pinch-zoom' }}
-              onTouchStart={startSwipe}
-              onTouchEnd={endSwipe}
+              onTouchStart={startTouch}
+              onTouchEnd={endTouch}
               onTouchCancel={() => { touchOrigin.current = null; }}
             >
               {visiblePages.map((visiblePage) => (
                 <button
                   key={visiblePage}
                   type="button"
+                  data-booklet-page={visiblePage}
                   aria-label={'Seite ' + visiblePage + ' vergrößern'}
                   className="group relative aspect-[999/1400] w-full min-w-0 max-w-[360px] cursor-zoom-in overflow-hidden rounded-sm bg-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   onClick={(event) => {
