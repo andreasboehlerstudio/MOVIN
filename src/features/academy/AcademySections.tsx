@@ -1,7 +1,5 @@
 import {
-  ArrowDownToLine,
   ArrowRight,
-  BookOpen,
   Briefcase,
   CarFront,
   ChevronDown,
@@ -16,6 +14,7 @@ import {
   TrainFront,
   Users,
 } from 'lucide-react';
+import AcademyBooklet from './AcademyBooklet';
 
 const audiences = [
   { icon: Briefcase, title: 'Physiotherapeut:innen', text: 'Wähle die offenen Module, die zu deinen Fällen und deinem Arbeitsalltag passen.' },
@@ -52,9 +51,19 @@ const exampleSchedule = [
   ['16:30', 'Ende'],
 ];
 
-const prices = [
+export const academyCoursePrices = [
   { title: 'Tagesmodul', subtitle: '1 Tag', standard: '295 €', options: [['Frühbucherpreis', '265 €'], ['Ausbildung und Studium', '220 €']] },
   { title: 'Zweitagesmodul', subtitle: '2 Tage', standard: '545 €', options: [['Frühbucherpreis', '490 €'], ['Ausbildung und Studium', '410 €']] },
+] as const;
+
+const prices: {
+  title: string;
+  subtitle: string;
+  standard: string;
+  options?: readonly (readonly [string, string])[];
+  description?: string;
+}[] = [
+  ...academyCoursePrices,
   { title: 'Dreierpaket', subtitle: '3 Tagesmodule', standard: '795 €', description: 'Drei Tagesmodule deiner Wahl im selben Programmjahr.' },
 ];
 
@@ -304,7 +313,7 @@ function AcademyApproach() {
   );
 }
 
-function AcademyParticipation({ bookletUrl, bookletCoverUrl }: { bookletUrl?: string; bookletCoverUrl?: string }) {
+function AcademyParticipation() {
   return (
     <section id="freiburg" aria-labelledby="academy-venue-heading" className="scroll-mt-32 section-padding bg-light">
       <div className="container-custom">
@@ -330,23 +339,6 @@ function AcademyParticipation({ bookletUrl, bookletCoverUrl }: { bookletUrl?: st
           ))}
         </div>
 
-        <article id="heft" className="mt-8 flex scroll-mt-32 flex-col items-start gap-6 rounded-3xl bg-mint p-6 sm:flex-row sm:items-center sm:p-8">
-          {bookletCoverUrl ? (
-            <img src={bookletCoverUrl} alt="Titelseite des MOVIN Akademie Programmhefts" width="290" height="410" loading="lazy" className="w-24 rounded-lg object-cover shadow-md sm:w-28" />
-          ) : (
-            <BookOpen aria-hidden="true" className="size-8 shrink-0 text-[#007a80] dark:text-primary-light" />
-          )}
-          <div className="min-w-0 flex-1">
-            <h3>Das Programmheft 2027/2028</h3>
-            <p className="mt-2 text-base">36 Seiten zum Ansatz der Akademie, zu allen Kapiteln, Kursterminen und Preisen.</p>
-            {!bookletUrl && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Das PDF folgt mit der Freigabe. Die Kursdetails stehen bereits in der Programmübersicht.</p>}
-          </div>
-          {bookletUrl && (
-            <a href={bookletUrl} download="MOVIN-Akademie-Programmheft.pdf" className="btn-secondary shrink-0 gap-2">
-              <ArrowDownToLine aria-hidden="true" className="size-4" /> PDF herunterladen
-            </a>
-          )}
-        </article>
       </div>
     </section>
   );
@@ -382,20 +374,13 @@ function AcademyFaq() {
   );
 }
 
-export function AcademyInformation({
-  onInhouse,
-  bookletUrl,
-  bookletCoverUrl,
-}: {
-  onInhouse: () => void;
-  bookletUrl?: string;
-  bookletCoverUrl?: string;
-}) {
+export function AcademyInformation({ onInhouse }: { onInhouse: () => void }) {
   return (
     <>
       <AcademyPrices onInhouse={onInhouse} />
       <AcademyApproach />
-      <AcademyParticipation bookletUrl={bookletUrl} bookletCoverUrl={bookletCoverUrl} />
+      <AcademyParticipation />
+      <AcademyBooklet />
       <AcademyFaq />
     </>
   );

@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowDown, ArrowRight, CalendarDays, CheckCircle2, ChevronDown, Clock3, GraduationCap, List, MapPin, Search, X } from 'lucide-react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowDown, ArrowRight, BookOpen, CalendarDays, CheckCircle2, Clock3, GraduationCap, List, MapPin, Search, X } from 'lucide-react';
 import SEO from '../components/seo/SEO';
-import { AcademyInformation, AcademyPractice } from '../features/academy/AcademySections';
+import { AcademyInformation, AcademyPractice, academyCoursePrices } from '../features/academy/AcademySections';
 import programme from '../features/academy/akademie-data.json';
-import bookletUrl from '../features/academy/movin-akademie-programmheft.pdf?url';
-import bookletCoverUrl from '../features/academy/movin-akademie-programmheft-cover.jpg?url';
 
 type Course = (typeof programme.courses)[number];
 type PreviewForm = { kind: 'interest'; course?: Course } | { kind: 'inhouse' };
+type AcademyOverlay = PreviewForm | { kind: 'course'; course: Course };
+type CatalogueView = 'catalogue' | 'calendar';
 
 const heroImage = '/images/ueber-uns/salutogenese-movin.jpg';
 const localDate = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -18,7 +18,7 @@ function courseDate(course: Course) {
   return course.startDate === course.endDate ? localDate.format(start) : localDate.formatRange(start, end);
 }
 
-function CourseCard({ course, onInterest }: { course: Course; onInterest: (course: Course) => void }) {
+function CourseCard({ course, onDetails }: { course: Course; onDetails: (course: Course) => void }) {
   return (
     <article id={'modul-' + course.id.replace('.', '-')} className="card-base flex min-w-0 scroll-mt-30 flex-col p-5 sm:p-6">
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
@@ -28,42 +28,99 @@ function CourseCard({ course, onInterest }: { course: Course; onInterest: (cours
       <h4 className="mb-3 text-xl font-bold">{course.title}</h4>
       <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-secondary dark:text-white">
         <time dateTime={course.startDate} className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 shrink-0 text-[#087a80] dark:text-primary" aria-hidden="true" />{courseDate(course)}</time>
-        <span>{course.durationDays === 1 ? '295 €' : '545 €'} regulär</span>
+        <span>{academyCoursePrices[course.durationDays - 1].standard} regulär</span>
       </div>
       <p className="mb-4 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
         <strong className="text-secondary dark:text-white">Am Montag danach</strong>{' '}{course.practicalOutcome}
       </p>
-      <details className="group mt-auto border-t border-border py-3">
-        <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-secondary dark:text-white [&::-webkit-details-marker]:hidden">
-          Kursdetails <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
-        </summary>
-        <div className="space-y-2 pb-2">
-          <p className="text-sm font-bold">{course.topic.replace(/^\d+\.\d+\s*/, '')}</p>
-          <p className="text-sm">{course.summary}</p>
-          <p className="text-xs text-slate-600 dark:text-slate-300"><strong>Quellen und Literatur</strong> · {course.references}</p>
-        </div>
-      </details>
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
           {course.points === 0 ? 'Ohne Fortbildungspunkte geplant' : course.points + ' Fortbildungspunkte vorgesehen'}
         </span>
-        <button type="button" className="inline-flex min-h-11 items-center gap-1.5 text-left text-sm font-bold text-[#08747a] hover:underline dark:text-primary-light" onClick={() => onInterest(course)}>
-          Interesse vormerken <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <button type="button" className="inline-flex min-h-11 items-center gap-1.5 text-left text-sm font-bold text-[#08747a] hover:underline dark:text-primary-light" onClick={() => onDetails(course)}>
+          Kursdetails ansehen <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </button>
       </div>
     </article>
   );
 }
 
-function AcademyPreviewForm({ form, onClose }: { form: PreviewForm; onClose: () => void }) {
+function AcademyDialog({ title, closeLabel, onClose, children }: {
+  title: string;
+  closeLabel: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [submitted, setSubmitted] = useState(false);
-  const inhouse = form.kind === 'inhouse';
-  const course = form.kind === 'interest' ? form.course : undefined;
+  const titleId = useId();
 
   useEffect(() => {
     dialog.current?.showModal();
   }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      onClose={onClose}
+      aria-labelledby={titleId}
+      className="m-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-3xl border border-border bg-white p-5 text-slate-700 shadow-2xl backdrop:bg-[#0a0f4d]/65 sm:p-8 dark:bg-[#0d122b] dark:text-slate-100"
+    >
+      <div className="mb-4 flex items-start justify-between gap-4">
+        <h2 id={titleId} className="text-2xl">{title}</h2>
+        <button type="button" aria-label={closeLabel} onClick={() => dialog.current?.close()} className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full bg-light text-secondary hover:bg-mint dark:text-white">
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+      {children}
+    </dialog>
+  );
+}
+
+function CourseDetails({ course, onInterest, onClose }: {
+  course: Course;
+  onInterest: (course: Course) => void;
+  onClose: () => void;
+}) {
+  const price = academyCoursePrices[course.durationDays - 1];
+  const schedule = course.durationDays === 1 ? programme.schedules.oneDay : programme.schedules.twoDay;
+
+  return (
+    <AcademyDialog title={course.title} closeLabel="Kursdetails schließen" onClose={onClose}>
+      <p className="mb-4 text-sm font-bold text-[#08747a] dark:text-primary-light">Modul {course.id} · {price.subtitle}</p>
+      <p className="mb-4 text-sm">{course.topic.replace(/^\d+\.\d+\s*/, '')}</p>
+      <dl className="space-y-4 text-sm">
+        <div>
+          <dt className="font-bold text-secondary dark:text-white">Inhalte</dt>
+          <dd className="mt-1">{course.summary}</dd>
+        </div>
+        <div>
+          <dt className="font-bold text-secondary dark:text-white">Geplanter Termin</dt>
+          <dd className="mt-1">{courseDate(course)} in Freiburg im Breisgau</dd>
+          {schedule.map(({ weekday, start, end }) => <dd key={weekday}>{weekday}, {start} bis {end} Uhr</dd>)}
+        </div>
+        <div>
+          <dt className="font-bold text-secondary dark:text-white">Vorgesehene Konditionen</dt>
+          <dd className="mt-1">{price.standard} regulär</dd>
+          {price.options.map(([label, amount]) => <dd key={label}>{label} · {amount}</dd>)}
+          <dd className="mt-1">{course.points === 0 ? 'Ohne Fortbildungspunkte geplant' : course.points + ' Fortbildungspunkte vorbehaltlich der Anerkennung'}</dd>
+        </div>
+        <div>
+          <dt className="font-bold text-secondary dark:text-white">Quellen und Literatur</dt>
+          <dd className="mt-1">{course.references}</dd>
+        </div>
+      </dl>
+      <p className="my-5 rounded-2xl bg-mint p-4 text-sm">
+        <strong className="text-secondary dark:text-white">Am Montag danach</strong>{' '}{course.practicalOutcome}
+      </p>
+      <button type="button" className="btn-secondary w-full" onClick={() => onInterest(course)}>Interesse vormerken</button>
+    </AcademyDialog>
+  );
+}
+
+function AcademyPreviewForm({ form, onClose }: { form: PreviewForm; onClose: () => void }) {
+  const [submitted, setSubmitted] = useState(false);
+  const inhouse = form.kind === 'inhouse';
+  const course = form.kind === 'interest' ? form.course : undefined;
 
   function submitDemo(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -71,18 +128,7 @@ function AcademyPreviewForm({ form, onClose }: { form: PreviewForm; onClose: () 
   }
 
   return (
-    <dialog
-      ref={dialog}
-      onClose={onClose}
-      aria-labelledby="academy-form-title"
-      className="m-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-3xl border border-border bg-white p-5 text-slate-700 shadow-2xl backdrop:bg-[#0a0f4d]/65 sm:p-8 dark:bg-[#0d122b] dark:text-slate-100"
-    >
-      <div className="mb-4 flex items-start justify-between gap-4">
-        <h2 id="academy-form-title" className="text-2xl">{inhouse ? 'Inhouse anfragen' : 'Interesse vormerken'}</h2>
-        <button type="button" aria-label="Formular schließen" onClick={() => dialog.current?.close()} className="grid min-h-10 min-w-10 shrink-0 place-items-center rounded-full bg-light text-secondary hover:bg-mint dark:text-white">
-          <X className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
+    <AcademyDialog title={inhouse ? 'Inhouse anfragen' : 'Interesse vormerken'} closeLabel="Formular schließen" onClose={onClose}>
       {submitted ? (
         <div className="rounded-2xl bg-mint p-5" role="status">
           <CheckCircle2 className="mb-2 h-6 w-6 text-[#08676a] dark:text-primary-light" aria-hidden="true" />
@@ -116,7 +162,7 @@ function AcademyPreviewForm({ form, onClose }: { form: PreviewForm; onClose: () 
           </form>
         </>
       )}
-    </dialog>
+    </AcademyDialog>
   );
 }
 
@@ -127,16 +173,26 @@ export default function Akademie() {
   const [year, setYear] = useState('');
   const [duration, setDuration] = useState('');
   const [query, setQuery] = useState('');
-  const [view, setView] = useState<'catalogue' | 'calendar'>('catalogue');
-  const [form, setForm] = useState<PreviewForm | null>(null);
+  const [view, setView] = useState<CatalogueView>(() => window.location.hash === '#termine' ? 'calendar' : 'catalogue');
+  const [overlay, setOverlay] = useState<AcademyOverlay | null>(null);
 
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+
+    function syncView() {
+      if (window.location.hash === '#programm') setView('catalogue');
+      if (window.location.hash === '#termine') setView('calendar');
+    }
+
+    window.addEventListener('hashchange', syncView);
+    return () => window.removeEventListener('hashchange', syncView);
   }, []);
 
-  const showInterest = (course?: Course) => setForm({ kind: 'interest', course });
-  const showInhouse = () => setForm({ kind: 'inhouse' });
+  const showInterest = (course?: Course) => setOverlay({ kind: 'interest', course });
+  const showInhouse = () => setOverlay({ kind: 'inhouse' });
+  const showDetails = (course: Course) => setOverlay({ kind: 'course', course });
+  const closeOverlay = () => setOverlay(null);
 
   const search = query.trim().toLocaleLowerCase('de');
   const courses = programme.courses.filter((course) =>
@@ -182,8 +238,8 @@ export default function Akademie() {
               Lerne, wie du Gespräche gezielter führst, Patient:innen aktiv einbindest und Behandlungsergebnisse im Praxisalltag dokumentierst.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a className="btn-secondary gap-2 px-5 sm:px-7" href="#programm">Module und Termine ansehen <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
-              <a className="btn-outline px-5 sm:px-7" href="#inhouse">Inhouse für Teams</a>
+              <a className="btn-secondary gap-2 px-5 sm:px-7" href="#programm" onClick={() => setView('catalogue')}>Kursprogramm ansehen <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+              <a className="btn-outline gap-2 px-5 sm:px-7" href="#heft"><BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" /> Programmheft blättern</a>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
               <li className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 shrink-0 text-[#087a80] dark:text-primary" aria-hidden="true" />Geplanter Start im September 2027</li>
@@ -206,10 +262,10 @@ export default function Akademie() {
       <nav aria-label="Auf dieser Akademieseite" className="border-b border-border bg-white dark:bg-[#0d122b]">
         <div className="container-custom flex flex-wrap gap-x-5 gap-y-1 py-2">
           {[
-            ['praxis', 'Praxisnutzen'], ['programm', 'Programm und Termine'], ['preise', 'Preise'],
-            ['inhouse', 'Inhouse'], ['ansatz', 'Unser Ansatz'], ['heft', 'Programmheft'], ['faq', 'FAQ'],
+            ['programm', 'Kursprogramm'], ['termine', 'Termine'], ['heft', 'Programmheft'],
+            ['praxis', 'Praxisnutzen'], ['preise', 'Preise'], ['inhouse', 'Inhouse'], ['ansatz', 'Unser Ansatz'], ['faq', 'FAQ'],
           ].map(([id, label]) => (
-            <a key={id} href={'#' + id} className="inline-flex min-h-10 items-center text-sm font-semibold text-secondary hover:text-[#08747a] hover:underline dark:text-white dark:hover:text-primary-light">{label}</a>
+            <a key={id} href={'#' + id} onClick={id === 'programm' ? () => setView('catalogue') : id === 'termine' ? () => setView('calendar') : undefined} className="inline-flex min-h-10 items-center text-sm font-semibold text-secondary hover:text-[#08747a] hover:underline dark:text-white dark:hover:text-primary-light">{label}</a>
           ))}
         </div>
       </nav>
@@ -220,25 +276,46 @@ export default function Akademie() {
         <div className="container-custom">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-3xl">
-              <h2 id="academy-programme-title">Programm und Termine</h2>
+              <h2 id="academy-programme-title">Kursprogramm</h2>
               <p className="mt-2">Wähle die Themen, die zu deinem Praxisalltag passen. Termine und Fortbildungspunkte sind vorläufig.</p>
             </div>
             <button type="button" className="btn-outline px-5 py-2.5" onClick={() => showInterest()}>Interesse vormerken</button>
           </div>
-          <div className="card-base mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.45fr_1.15fr_1fr_0.8fr] lg:p-5" aria-label="Kursfilter">
+          <div id="termine" className="mb-4 scroll-mt-30">
+            <div aria-label="Programmansicht" role="group" className="inline-flex gap-1 rounded-full border border-border bg-white p-1 dark:bg-[#0d122b]">
+              {([
+                ['catalogue', 'Kurse', List],
+                ['calendar', 'Termine', CalendarDays],
+              ] as const).map(([id, label, Icon]) => (
+                <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}
+                  className={'flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-bold ' + (view === id ? 'bg-[#0a0f4d] text-white dark:bg-primary dark:text-[#0a0f4d]' : 'text-secondary hover:bg-light dark:text-white')}>
+                  <Icon className="h-4 w-4" aria-hidden="true" />{label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div aria-label="Kapitel filtern" role="group" className="mb-4 flex flex-wrap gap-2">
+            {[{ id: '', title: 'Alle Kapitel' }, ...programme.chapters].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={chapter === item.id}
+                onClick={() => setChapter(item.id)}
+                className={'min-h-11 rounded-full border px-4 text-sm font-semibold ' + (chapter === item.id
+                  ? 'border-primary/40 bg-mint text-[#08676a] dark:text-primary-light'
+                  : 'border-border bg-white text-secondary hover:border-primary dark:bg-[#0d122b] dark:text-white')}
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
+          <div className="card-base mb-4 grid gap-3 p-4 sm:grid-cols-[1.5fr_1fr_0.85fr] lg:p-5" aria-label="Kursfilter">
             <label className="block min-w-0 text-sm font-bold text-secondary dark:text-white">
               Module suchen
               <span className="relative block">
                 <Search className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 text-slate-500" aria-hidden="true" />
                 <input type="search" className={filterClass + ' pl-9'} placeholder="z. B. Gesprächsführung" value={query} onChange={(event) => setQuery(event.target.value)} />
               </span>
-            </label>
-            <label className="block min-w-0 text-sm font-bold text-secondary dark:text-white">
-              Kapitel
-              <select className={filterClass} value={chapter} onChange={(event) => setChapter(event.target.value)}>
-                <option value="">Alle Kapitel</option>
-                {programme.chapters.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
-              </select>
             </label>
             <label className="block min-w-0 text-sm font-bold text-secondary dark:text-white">
               Programmjahr
@@ -261,17 +338,6 @@ export default function Akademie() {
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-200" aria-live="polite">{courses.length} {courses.length === 1 ? 'Modul' : 'Module'}</p>
               {(chapter || year || duration || query) && <button type="button" className="min-h-11 px-2 text-sm font-semibold text-[#08747a] underline dark:text-primary-light" onClick={resetFilters}>Filter zurücksetzen</button>}
             </div>
-            <div aria-label="Programmansicht" role="group" className="flex flex-wrap gap-1 rounded-full border border-border bg-white p-1 dark:bg-[#0d122b]">
-              {([
-                ['catalogue', 'Kurse', List],
-                ['calendar', 'Termine', CalendarDays],
-              ] as const).map(([id, label, Icon]) => (
-                <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}
-                  className={'flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-bold ' + (view === id ? 'bg-[#0a0f4d] text-white dark:bg-primary dark:text-[#0a0f4d]' : 'text-secondary hover:bg-light dark:text-white')}>
-                  <Icon className="h-4 w-4" aria-hidden="true" />{label}
-                </button>
-              ))}
-            </div>
           </div>
           {courses.length === 0 ? (
             <div className="card-base p-6"><p>Zu diesen Filtern gibt es keine Module. Ändere die Auswahl oder setze die Filter zurück.</p></div>
@@ -285,7 +351,7 @@ export default function Akademie() {
                     <h3 id={'academy-chapter-' + item.id}>{item.title} <span className="font-medium text-[#08747a] dark:text-primary-light">· {item.subtitle}</span></h3>
                     <p className="mb-4 mt-2 text-sm sm:text-base">{item.description}</p>
                     <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-                      {chapterCourses.map((course) => <CourseCard key={course.id} course={course} onInterest={showInterest} />)}
+                      {chapterCourses.map((course) => <CourseCard key={course.id} course={course} onDetails={showDetails} />)}
                     </div>
                   </section>
                 );
@@ -299,7 +365,7 @@ export default function Akademie() {
                   <ul className="divide-y divide-border">
                     {monthCourses.map((course) => (
                       <li key={course.id}>
-                        <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-3 text-left hover:bg-mint" onClick={() => showInterest(course)}>
+                        <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-3 text-left hover:bg-mint" onClick={() => showDetails(course)}>
                           <span className="min-w-0">
                             <time dateTime={course.startDate} className="block text-xs font-semibold text-[#08747a] dark:text-primary-light">{courseDate(course)} · Modul {course.id}</time>
                             <span className="block text-sm font-bold text-secondary dark:text-white">{course.title}</span>
@@ -316,8 +382,12 @@ export default function Akademie() {
         </div>
       </section>
 
-      <AcademyInformation onInhouse={showInhouse} bookletUrl={bookletUrl} bookletCoverUrl={bookletCoverUrl} />
-      {form && <AcademyPreviewForm form={form} onClose={() => setForm(null)} />}
+      <AcademyInformation onInhouse={showInhouse} />
+      {overlay?.kind === 'course' ? (
+        <CourseDetails course={overlay.course} onInterest={showInterest} onClose={closeOverlay} />
+      ) : overlay && (
+        <AcademyPreviewForm form={overlay} onClose={closeOverlay} />
+      )}
     </>
   );
 }
