@@ -129,6 +129,12 @@ export default function Akademie() {
   const [query, setQuery] = useState('');
   const [view, setView] = useState<'catalogue' | 'calendar'>('catalogue');
   const [form, setForm] = useState<PreviewForm | null>(null);
+
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }, []);
+
   const showInterest = (course?: Course) => setForm({ kind: 'interest', course });
   const showInhouse = () => setForm({ kind: 'inhouse' });
 
