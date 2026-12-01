@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router';
+import { academyPreviewEnabled } from '../features/academy/preview';
 import { 
   Briefcase, 
   MapPin, 
@@ -842,6 +843,11 @@ startxref
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">{benefit.title}</h3>
                   <p className="text-blue-tint/70 text-sm leading-relaxed">{benefit.desc}</p>
+                  {academyPreviewEnabled && benefit.num === '03' && (
+                    <Link to="/akademie" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-light hover:underline">
+                      MOVIN Akademie entdecken <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             ))}

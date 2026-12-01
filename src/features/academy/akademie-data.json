@@ -1,0 +1,689 @@
+{
+  "source": {
+    "file": "movin-akademie-landingpage-v7.html",
+    "asOf": "2026-12-01",
+    "datesAndContentsProvisional": true,
+    "pointsSubjectToRecognition": true,
+    "location": "Freiburg im Breisgau"
+  },
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Das Warum",
+      "subtitle": "Psychologische Grundlagen",
+      "description": "Warum wirkt Therapie bei der einen und nicht beim anderen? Hier geht es um Erwartung, Beziehung, Motivation und Haltung."
+    },
+    {
+      "id": "2",
+      "title": "Das Wie",
+      "subtitle": "Kommunikative Grundlagen",
+      "description": "Worte sind Behandlung. Du lernst, so zu sprechen, dass Patient:innen verstehen, mitentscheiden und dranbleiben."
+    },
+    {
+      "id": "3",
+      "title": "Das Wer",
+      "subtitle": "Welche Patient:innen habe ich vor mir?",
+      "description": "Welchen Menschen hast du vor dir? Klassifizieren, screenen, Muster erkennen und Ergebnisse belegen."
+    },
+    {
+      "id": "4",
+      "title": "Die Praxis",
+      "subtitle": "Was tun wir?",
+      "description": "Was tun wir konkret? Schmerzedukation, dosierte Belastung und Selbstmanagement im Behandlungsalltag."
+    },
+    {
+      "id": "5",
+      "title": "Der Ausblick",
+      "subtitle": "Wo geht es hin?",
+      "description": "Wohin entwickelt sich der Beruf? Digitalisierung, Lebensstil, Vielfalt und Wissenschaftskommunikation."
+    }
+  ],
+  "courses": [
+    {
+      "id": "1.1",
+      "chapterId": "1",
+      "title": "Kontextfaktoren, Placebo und Nocebo gezielt nutzen",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-11",
+      "dateLabel": "Sa 11.09.2027 (Programmjahr 1)",
+      "points": 8,
+      "topic": "1.1 „Ist Physiotherapie manchmal ein teures Placebo?“",
+      "summary": "Placebo- und Nocebo-Mechanismen, Kontextfaktoren (Erwartung, Setting, Sprache, Ritual), therapeutische Allianz als Wirkfaktor, Übungen zur ersten Begegnung",
+      "practicalOutcome": "gestaltest du die ersten fünf Minuten jeder Erstbehandlung bewusst: Erwartung erfragen, Befund erklären, Nocebo-Formulierungen ersetzen.",
+      "references": "Luomajoki, Schwertfellner, Kromer; Wampold"
+    },
+    {
+      "id": "1.2",
+      "chapterId": "1",
+      "title": "Salutogenese und Resilienz im Therapiealltag",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-10-07",
+      "endDate": "2028-10-07",
+      "dateLabel": "Sa 07.10.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "1.2 „Was hält uns gesund?“",
+      "summary": "Salutogenese und Kohärenzgefühl, PERMA-Modell, Resilienzfaktoren, ressourcenorientierte Anamnese",
+      "practicalOutcome": "erfragst du bei jedem neuen Patienten mindestens eine Gesundheitsressource und dokumentierst sie neben dem Befund.",
+      "references": "Antonovsky; Seligman (PERMA)"
+    },
+    {
+      "id": "1.3",
+      "chapterId": "1",
+      "title": "Psychologisch informierte Physiotherapie",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2028-04-01",
+      "endDate": "2028-04-01",
+      "dateLabel": "Sa 01.04.2028 (Programmjahr 1)",
+      "points": 8,
+      "topic": "1.3 „Psychologie in der PT: darf ich das überhaupt?“",
+      "summary": "Rolle und Grenzen der psychologisch informierten PT, 7-Phasen-Modell, PiP nach Holopainen, Überweisungskriterien",
+      "practicalOutcome": "setzt du bei psychosozialen Hinweisen ein strukturiertes Gesprächselement ein und kennst die Kriterien für eine psychologische Mitbehandlung.",
+      "references": "Holopainen; Luomajoki u. a."
+    },
+    {
+      "id": "1.4",
+      "chapterId": "1",
+      "title": "Therapeutische Allianz aufbauen und messen",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2027-10-09",
+      "endDate": "2027-10-09",
+      "dateLabel": "Sa 09.10.2027 (Programmjahr 1)",
+      "points": 8,
+      "topic": "1.4 „Die therapeutische Allianz: das unsichtbare Fundament“",
+      "summary": "Allianzforschung, Empathie, Zusammenhang Allianz und Adhärenz, Instrumente zur Beziehungsmessung, Videoanalyse eigener Gespräche",
+      "practicalOutcome": "misst du die therapeutische Allianz mit einem Kurzfragebogen und besprichst das Ergebnis im Team.",
+      "references": "Wampold; Luomajoki u. a."
+    },
+    {
+      "id": "1.5",
+      "chapterId": "1",
+      "title": "Adhärenz: Heimprogramme, die umgesetzt werden",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2027-11-27",
+      "endDate": "2027-11-27",
+      "dateLabel": "Sa 27.11.2027 (Programmjahr 1)",
+      "points": 8,
+      "topic": "1.5 „Adhärenz: warum machen Patienten nicht, was wir sagen?“",
+      "summary": "Compliance und Adhärenz, Selbstbestimmungstheorie (SDT), Barrieren erkennen, Heimübungen gemeinsam planen, Erinnerungs- und Feedbackwege",
+      "practicalOutcome": "vereinbarst du Heimübungen gemeinsam (höchstens drei, mit Wann und Wo) und fragst in der Folgebehandlung strukturiert nach Barrieren.",
+      "references": "Deci und Ryan (SDT); Luomajoki u. a."
+    },
+    {
+      "id": "1.6",
+      "chapterId": "1",
+      "title": "Antifragilität: Belastung statt Schonung",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-11-11",
+      "endDate": "2028-11-11",
+      "dateLabel": "Sa 11.11.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "1.6 „Antifragilität: was dich nicht umbringt, macht dich stärker“",
+      "summary": "Antifragilität nach Taleb, Iatrogenie, Schonung als Schaden, Übertherapie erkennen, Belastungsprogression planen, Fallarbeit mit eigenen Patient:innen",
+      "practicalOutcome": "prüfst du bei jeder Folgeverordnung, ob Belastung gesteigert statt Schonung verlängert werden kann, und erklärst es deinem Patienten.",
+      "references": "Taleb"
+    },
+    {
+      "id": "1.7",
+      "chapterId": "1",
+      "title": "Berufsidentität: Handwerk und Profession",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-03-24",
+      "endDate": "2029-03-24",
+      "dateLabel": "Sa 24.03.2029 (Programmjahr 2)",
+      "points": 8,
+      "topic": "1.7 „Sind wir Handwerker oder Professionals?“",
+      "summary": "Berufsidentität, Clinical Reasoning als Kern der Profession, biopsychosoziales Modell, Autonomie im Berufsalltag, eigene Behandlungsentscheidungen begründen, Rollenspiele",
+      "practicalOutcome": "begründest du eine Behandlungsentscheidung mit dem biopsychosozialen Modell statt mit der Technik.",
+      "references": "Luomajoki, Schwertfellner, Kromer"
+    },
+    {
+      "id": "1.8",
+      "chapterId": "1",
+      "title": "Modelle und Auftragsklärung im professionellen Handeln",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-10-21",
+      "endDate": "2028-10-21",
+      "dateLabel": "Sa 21.10.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "1.8 „Modelle und professionelles Handeln in der PT“",
+      "summary": "MDBB, Movement Continuum, autonome Auftragsklärung, Zieldefinition mit dem Patienten",
+      "practicalOutcome": "klärst du den Auftrag zu Beginn jeder Behandlung systematisch (wer will was, warum, bis wann) und hältst ihn schriftlich fest.",
+      "references": "Luomajoki, Schwertfellner, Kromer"
+    },
+    {
+      "id": "1.9",
+      "chapterId": "1",
+      "title": "Ethik im Praxisalltag",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-02-24",
+      "endDate": "2029-02-24",
+      "dateLabel": "Sa 24.02.2029 (Programmjahr 2)",
+      "points": 8,
+      "topic": "1.9 „Ethik in der Physiotherapie“",
+      "summary": "Pflichten- und Tugendethik, typische Dilemmata (Wirtschaftlichkeit, Verordnung, Patientenwunsch), informierte Einwilligung, Fallarbeit",
+      "practicalOutcome": "erkennst du ein ethisches Dilemma im Alltag, benennst es im Team und holst eine informierte Einwilligung vollständig ein.",
+      "references": "Pflicht- und Tugendethik; Informed-Consent-Literatur"
+    },
+    {
+      "id": "2.1",
+      "chapterId": "2",
+      "title": "Sprache, die wirkt: Kommunikation und Patientenedukation",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2027-10-23",
+      "endDate": "2027-10-23",
+      "dateLabel": "Sa 23.10.2027 (Programmjahr 1)",
+      "points": 8,
+      "topic": "2.1 „Wie reden wir eigentlich mit unseren Patienten?“",
+      "summary": "Kommunikationsstrategien, Patientenedukation, Metaphern, Nocebo-Sprache, Rollenspiele mit Video-Feedback",
+      "practicalOutcome": "ersetzt du drei typische Nocebo-Sätze durch erprobte Alternativen und nutzt eine Metapher für die häufigste Diagnose.",
+      "references": "Pfeiffer; Messner; Broecker"
+    },
+    {
+      "id": "2.2",
+      "chapterId": "2",
+      "title": "Motivational Interviewing für Physiotherapeut:innen",
+      "durationDays": 2,
+      "programYear": 1,
+      "startDate": "2027-11-13",
+      "endDate": "2027-11-14",
+      "dateLabel": "Sa/So 13./14.11.2027 (Programmjahr 1)",
+      "points": 15,
+      "topic": "2.2 „Motivational Interviewing: Therapeut als Coach“",
+      "summary": "Grundhaltung MI, OARS, Ambivalenz, Change Talk, Selbstbestimmung, Übungen in Kleingruppen",
+      "practicalOutcome": "führst du ein Gespräch über Verhaltensänderung mit OARS-Techniken und erkennst Change Talk.",
+      "references": "Miller und Rollnick; Pfeiffer"
+    },
+    {
+      "id": "2.3",
+      "chapterId": "2",
+      "title": "Validieren: Zuhören, das wirkt",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-09-16",
+      "endDate": "2028-09-16",
+      "dateLabel": "Sa 16.09.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "2.3 „Validieren: wenn Zuhören mehr wirkt als Handeln“",
+      "summary": "Validierende Kommunikation nach Edlund, Emotionsfokus, Validierungsstufen, Umgang mit Klage und Frustration",
+      "practicalOutcome": "reagierst du auf Klagen und Emotionen zuerst validierend, bevor du erklärst oder behandelst.",
+      "references": "Edlund; Carstens-Söderstrand"
+    },
+    {
+      "id": "2.4",
+      "chapterId": "2",
+      "title": "Shared Decision Making in der Physiotherapie",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2028-03-04",
+      "endDate": "2028-03-04",
+      "dateLabel": "Sa 04.03.2028 (Programmjahr 1)",
+      "points": 8,
+      "topic": "2.4 „Shared Decision Making: das Ende der Expertenherrschaft“",
+      "summary": "Gemeinsame Entscheidungsfindung, Entscheidungshilfen, Consent, neue Patientenrolle",
+      "practicalOutcome": "legst du bei einer Therapieentscheidung mindestens zwei Optionen offen und entscheidest gemeinsam mit deinem Patienten.",
+      "references": "SDM-Literatur; Pfeiffer"
+    },
+    {
+      "id": "3.1",
+      "chapterId": "3",
+      "title": "Klassifikation statt Etikettierung",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2028-06-24",
+      "endDate": "2028-06-24",
+      "dateLabel": "Sa 24.06.2028 (Programmjahr 1)",
+      "points": 8,
+      "topic": "3.1 „Klassifikation statt Etikettierung“",
+      "summary": "Stratifizierung, Subgruppenansatz, nozizeptiver, neuropathischer und noziplastischer Schmerz, Ableitung der Behandlungsstrategie",
+      "practicalOutcome": "ordnest du Patient:innen mit Schmerz einem Mechanismus oder einer Subgruppe zu und leitest daraus deine Strategie ab.",
+      "references": "Luomajoki; Jones; Mitchell"
+    },
+    {
+      "id": "3.2",
+      "chapterId": "3",
+      "title": "Outcome-Messung: Ergebnisse belegen",
+      "durationDays": 2,
+      "programYear": 1,
+      "startDate": "2027-09-25",
+      "endDate": "2027-09-26",
+      "dateLabel": "Sa/So 25./26.09.2027 (Programmjahr 1)",
+      "points": 15,
+      "topic": "3.2 „Messen was zählt: Outcome-Messung in der PT“",
+      "summary": "PROMs auswählen, Responsiveness, minimal relevante Differenz, NRS und PSK, Auswertung und Darstellung im Team, Praxisbeispiel MOVIN",
+      "practicalOutcome": "erhebst du bei jedem neuen Patienten einen passenden PROM zu Beginn und am Ende und interpretierst die Veränderung anhand der minimal relevanten Differenz.",
+      "references": "Luomajoki u. a.; MOVIN Outcome-Daten"
+    },
+    {
+      "id": "3.3",
+      "chapterId": "3",
+      "title": "Schmerz verstehen: von der Neuromatrix zur Praxis",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2027-12-04",
+      "endDate": "2027-12-04",
+      "dateLabel": "Sa 04.12.2027 (Programmjahr 1)",
+      "points": 8,
+      "topic": "3.3 „Schmerz ist kein Warnsignal: er ist ein Überzeugungssystem“",
+      "summary": "Neuromatrix, zentrale Sensibilisierung, Gate Control, noziplastischer Schmerz, Übersetzung in Patientensprache",
+      "practicalOutcome": "erklärst du einem Patienten mit anhaltendem Schmerz in eigenen Worten, warum Schmerz nicht gleich Schaden ist.",
+      "references": "Melzack; Moseley und Butler"
+    },
+    {
+      "id": "3.4",
+      "chapterId": "3",
+      "title": "Clinical Reasoning: wie exzellente Therapeut:innen denken",
+      "durationDays": 2,
+      "programYear": 1,
+      "startDate": "2028-02-19",
+      "endDate": "2028-02-20",
+      "dateLabel": "Sa/So 19./20.02.2028 (Programmjahr 1)",
+      "points": 15,
+      "topic": "3.4 „Clinical Reasoning: wie denken exzellente Therapeuten?“",
+      "summary": "System 1 und 2, Hypothesenkategorien nach Jones, typische Denkfehler, Fallarbeit",
+      "practicalOutcome": "formulierst du zu einem komplexen Fall Hypothesen in mehreren Kategorien und prüfst sie gegen typische Denkfehler.",
+      "references": "Jones; Kahneman"
+    },
+    {
+      "id": "3.5",
+      "chapterId": "3",
+      "title": "Red Flags: Screening und Differenzialdiagnose",
+      "durationDays": 2,
+      "programYear": 1,
+      "startDate": "2028-03-18",
+      "endDate": "2028-03-19",
+      "dateLabel": "Sa/So 18./19.03.2028 (Programmjahr 1)",
+      "points": 15,
+      "topic": "3.5 „Rote Flaggen: wann ist es mehr als Physiotherapie?“",
+      "summary": "Red Flags, strukturiertes Screening, Gefäßrisiko, Differenzialdiagnose, Kommunikationsweg zur ärztlichen Abklärung",
+      "practicalOutcome": "screenst du jeden Erstbefund strukturiert auf Red Flags, dokumentierst das Ergebnis und kennst den Weg zur ärztlichen Abklärung.",
+      "references": "Screening-Leitlinien; Luomajoki u. a."
+    },
+    {
+      "id": "3.6",
+      "chapterId": "3",
+      "title": "Flaggensystem: gelb, blau, schwarz",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2028-04-29",
+      "endDate": "2028-04-29",
+      "dateLabel": "Sa 29.04.2028 (Programmjahr 1)",
+      "points": 8,
+      "topic": "3.6 „Das Flaggensystem: gelb, blau, schwarz“",
+      "summary": "Yellow, Blue und Black Flags, Angst-Vermeidung, psychosoziale Risikofaktoren, Screeninginstrumente, Risikostratifizierung",
+      "practicalOutcome": "erfasst du psychosoziale Flaggen mit einem Screeninginstrument und passt die Behandlung an das Risiko an.",
+      "references": "Lüdtke; Luomajoki u. a."
+    },
+    {
+      "id": "3.7",
+      "chapterId": "3",
+      "title": "Angst-Vermeidung im Praxisalltag",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2028-01-29",
+      "endDate": "2028-01-29",
+      "dateLabel": "Sa 29.01.2028 (Programmjahr 1)",
+      "points": 8,
+      "topic": "3.7 „Angst-Vermeidungs-Modell in der täglichen Praxis“",
+      "summary": "Fear-Avoidance-Modell, Katastrophisieren, Chronifizierung, Fragebögen, erste Expositionsschritte",
+      "practicalOutcome": "erkennst du Angst-Vermeidungsverhalten mit einem Fragebogen und planst mit deinem Patienten einen ersten Expositionsschritt.",
+      "references": "Lüdtke; Vlaeyen"
+    },
+    {
+      "id": "3.8",
+      "chapterId": "3",
+      "title": "Die Durchhalter: Endurance-Muster erkennen",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-11-25",
+      "endDate": "2028-11-25",
+      "dateLabel": "Sa 25.11.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "3.8 „Die Durchhalter: wenn Schmerz ignorieren zur Strategie wird“",
+      "summary": "Avoidance-Endurance-Modell, Endurance-Typus, Subgruppen (Pflichterfüller, Überzeugungstäter), Screening, Gesprächsführung, Belastungsgrenzen vereinbaren, Fallarbeit",
+      "practicalOutcome": "erkennst du Durchhalte-Muster im Gespräch und vereinbarst eine dosierte Belastungsgrenze.",
+      "references": "Hasenbring (Avoidance-Endurance-Modell)"
+    },
+    {
+      "id": "4.1",
+      "chapterId": "4",
+      "title": "Explain Pain: Schmerzedukation als Behandlung",
+      "durationDays": 2,
+      "programYear": 1,
+      "startDate": "2028-01-15",
+      "endDate": "2028-01-16",
+      "dateLabel": "Sa/So 15./16.01.2028 (Programmjahr 1)",
+      "points": 15,
+      "topic": "4.1 „Explain Pain: Schmerzerklärung als Behandlung“",
+      "summary": "Pain Neuroscience Education, Metaphern, Protectometer, Kombination mit Bewegung, Übungen mit Fallbeispielen",
+      "practicalOutcome": "setzt du eine strukturierte Schmerzedukation von zehn Minuten ein und kombinierst sie mit einer Bewegungsaufgabe.",
+      "references": "Butler und Moseley"
+    },
+    {
+      "id": "4.2",
+      "chapterId": "4",
+      "title": "Kognitive Funktionstherapie (CFT) in der Praxis",
+      "durationDays": 2,
+      "programYear": 1,
+      "startDate": "2028-05-13",
+      "endDate": "2028-05-14",
+      "dateLabel": "Sa/So 13./14.05.2028 (Programmjahr 1)",
+      "points": 15,
+      "topic": "4.2 „Kognitive Funktionstherapie: wenn Überzeugungen krank machen“",
+      "summary": "CFT nach O'Sullivan, Sinngebung, kontrollierte Exposition, Lebensstil, Fallbeispiele mit Video",
+      "practicalOutcome": "wendest du bei anhaltendem Rückenschmerz die drei CFT-Elemente an: Sinngebung, Exposition mit Kontrolle, Lebensstil.",
+      "references": "O'Sullivan"
+    },
+    {
+      "id": "4.3",
+      "chapterId": "4",
+      "title": "Graded Exposure und Graded Activity",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2028-05-20",
+      "endDate": "2028-05-20",
+      "dateLabel": "Sa 20.05.2028 (Programmjahr 1)",
+      "points": 8,
+      "topic": "4.3 „Graded Exposure: Angst überwinden durch Konfrontation“",
+      "summary": "Graded Activity, Graded Exposure, Graded Balance, Angsthierarchie, Belastungsplanung",
+      "practicalOutcome": "erstellst du mit deinem Patienten eine Angsthierarchie und eine graduelle Belastungsplanung.",
+      "references": "Vlaeyen; Luomajoki u. a."
+    },
+    {
+      "id": "4.4",
+      "chapterId": "4",
+      "title": "Selbstmanagement: Therapieziel Unabhängigkeit",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2027-12-11",
+      "endDate": "2027-12-11",
+      "dateLabel": "Sa 11.12.2027 (Programmjahr 1)",
+      "points": 8,
+      "topic": "4.4 „Selbstmanagement: Therapieziel Unabhängigkeit“",
+      "summary": "Selbstmanagement-Modelle, Eigenverantwortung, Heimübungen, Langzeiteffekt, Abschlussgespräch",
+      "practicalOutcome": "planst du ab der ersten Behandlung das Therapieende mit und übergibst einen schriftlichen Selbstmanagementplan.",
+      "references": "Lüscher"
+    },
+    {
+      "id": "4.5",
+      "chapterId": "4",
+      "title": "Schlaf, Stress, Ernährung: der vergessene Kontext",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-09-30",
+      "endDate": "2028-09-30",
+      "dateLabel": "Sa 30.09.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "4.5 „Schlaf, Stress, Ernährung: der vergessene Kontext“",
+      "summary": "Lebensstilfaktoren und Schmerz, Kortisol, Schlafmangel, Screening im Befund, Kurzinterventionen",
+      "practicalOutcome": "erfragst du Schlaf, Stress und Ernährung standardisiert im Befund und gibst eine passende Kurzintervention.",
+      "references": "Weber"
+    },
+    {
+      "id": "4.6",
+      "chapterId": "4",
+      "title": "Manuelle Therapie ohne Mythen",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-12-02",
+      "endDate": "2028-12-02",
+      "dateLabel": "Sa 02.12.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "4.6 „Manuelle Therapie ohne Mythen“",
+      "summary": "Wirkmechanismen von Berührung, spezifische und unspezifische Effekte, kontextuelle Einbettung, Kommunikation während der Technik",
+      "practicalOutcome": "erklärst du manuelle Techniken ohne mechanistische Mythen und setzt sie gezielt als Türöffner für aktive Therapie ein.",
+      "references": "Cook"
+    },
+    {
+      "id": "4.7",
+      "chapterId": "4",
+      "title": "Bewegungstherapie: dosieren statt zählen",
+      "durationDays": 1,
+      "programYear": 1,
+      "startDate": "2028-02-05",
+      "endDate": "2028-02-05",
+      "dateLabel": "Sa 05.02.2028 (Programmjahr 1)",
+      "points": 8,
+      "topic": "4.7 „Bewegungstherapie: mehr als Übungen zählen“",
+      "summary": "Belastungsparameter, Dosierung, Progression, Sinn von Bewegung, Übungsadhärenz, praktische Einheiten auf der Trainingsfläche",
+      "practicalOutcome": "dosierst du Übungen nach Belastungsparametern und dokumentierst die Progression nachvollziehbar.",
+      "references": "Benz"
+    },
+    {
+      "id": "4.8",
+      "chapterId": "4",
+      "title": "Interdisziplinarität: wann brauche ich wen?",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2028-12-09",
+      "endDate": "2028-12-09",
+      "dateLabel": "Sa 09.12.2028 (Programmjahr 2)",
+      "points": 8,
+      "topic": "4.8 „Interdisziplinarität: wann brauche ich wen?“",
+      "summary": "Kooperation mit Zuweisenden, psychologische Mitbehandlung, Kurzberichte, Netzwerkaufbau",
+      "practicalOutcome": "erkennst du, wann eine Mitbehandlung nötig ist, und schreibst einen strukturierten Kurzbericht an Ärzt:in oder Psycholog:in.",
+      "references": "Luomajoki u. a."
+    },
+    {
+      "id": "5.1",
+      "chapterId": "5",
+      "title": "Lebensstil als Therapie",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-01-13",
+      "endDate": "2029-01-13",
+      "dateLabel": "Sa 13.01.2029 (Programmjahr 2)",
+      "points": 8,
+      "topic": "5.1 „Lebensstil ist die beste Medizin“",
+      "summary": "Ernährung, Schlaf, Stress, Bewegungsmangel als System, Lebensstil-Screening, Beratung auf Augenhöhe",
+      "practicalOutcome": "gibst du Patient:innen nach einem kurzen Screening eine konkrete Lebensstilempfehlung mit.",
+      "references": "Weber"
+    },
+    {
+      "id": "5.2",
+      "chapterId": "5",
+      "title": "Digitale Physiotherapie bewerten und einsetzen",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-01-27",
+      "endDate": "2029-01-27",
+      "dateLabel": "Sa 27.01.2029 (Programmjahr 2)",
+      "points": 8,
+      "topic": "5.2 „Digitale Physiotherapie: Revolution oder Spielzeug?“",
+      "summary": "Apps, Teletherapie, DiGA, Evidenzlage, Qualitätskriterien, Datenschutz",
+      "practicalOutcome": "bewertest du eine Gesundheits-App oder DiGA anhand von Qualitätskriterien und entscheidest begründet über den Einsatz.",
+      "references": "Scheermesser"
+    },
+    {
+      "id": "5.3",
+      "chapterId": "5",
+      "title": "Process Physio: Hands-Off digital",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-02-03",
+      "endDate": "2029-02-03",
+      "dateLabel": "Sa 03.02.2029 (Programmjahr 2)",
+      "points": 0,
+      "topic": "5.3 „Process Physio: Hands-Off digital“",
+      "summary": "App im Praxisalltag, Workflow, Dokumentation, KI-Assistent PIA, Kontextfaktor Digital, Outcome-Erhebung digital, praktische Übungen am eigenen Gerät",
+      "practicalOutcome": "nutzt du digitale Dokumentation und Übungsplanung so, dass mehr Zeit für das Gespräch bleibt.",
+      "references": "Process Physio"
+    },
+    {
+      "id": "5.4",
+      "chapterId": "5",
+      "title": "Diversity: wen behandeln wir nicht?",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-03-10",
+      "endDate": "2029-03-10",
+      "dateLabel": "Sa 10.03.2029 (Programmjahr 2)",
+      "points": 8,
+      "topic": "5.4 „Diversity: wen behandeln wir eigentlich nicht?“",
+      "summary": "Unconscious Bias, Gender, Kultur, Migrationshintergrund, Sprachbarrieren, Selbstreflexion",
+      "practicalOutcome": "prüfst du deine Anamnese auf blinde Flecken (Sprache, Gender, Kultur) und setzt eine konkrete Anpassung um.",
+      "references": "Semmelhaack; Heinzmann"
+    },
+    {
+      "id": "5.5",
+      "chapterId": "5",
+      "title": "Wissenschaftskommunikation für Therapeut:innen",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-04-21",
+      "endDate": "2029-04-21",
+      "dateLabel": "Sa 21.04.2029 (Programmjahr 2)",
+      "points": 8,
+      "topic": "5.5 „Wissenschaftskommunikation: Brücken bauen“",
+      "summary": "Evidence-Practice-Gap, Studien lesen und bewerten, Übersetzen in Patientensprache, Social Media und Podcast, eigener Beitrag als Werkstück",
+      "practicalOutcome": "erstellst du aus einer Studie einen verständlichen Kurzbeitrag für Patient:innen oder Social Media.",
+      "references": "Hammer"
+    },
+    {
+      "id": "5.6",
+      "chapterId": "5",
+      "title": "Physiotherapie 2036: Beruf mit Zukunft",
+      "durationDays": 1,
+      "programYear": 2,
+      "startDate": "2029-04-28",
+      "endDate": "2029-04-28",
+      "dateLabel": "Sa 28.04.2029 (Programmjahr 2)",
+      "points": 8,
+      "topic": "5.6 „Wo steht die PT in 10 Jahren?“",
+      "summary": "Direktzugang, Akademisierung, Spezialisierungen, Berufsidentität, Karrierewege, persönlicher Entwicklungsplan als Werkstück",
+      "practicalOutcome": "formulierst du eine persönliche Entwicklungsrichtung mit einem ersten konkreten Schritt.",
+      "references": "Luomajoki, Schwertfellner, Kromer"
+    }
+  ],
+  "programYears": [
+    {
+      "id": 1,
+      "label": "2027/2028",
+      "startMonth": "2027-09",
+      "endMonth": "2028-06",
+      "courseCount": 19
+    },
+    {
+      "id": 2,
+      "label": "2028/2029",
+      "startMonth": "2028-09",
+      "endMonth": "2029-04",
+      "courseCount": 16
+    }
+  ],
+  "schedules": {
+    "oneDay": [
+      {
+        "weekday": "Samstag",
+        "start": "09:00",
+        "end": "16:30"
+      }
+    ],
+    "twoDay": [
+      {
+        "weekday": "Samstag",
+        "start": "10:00",
+        "end": "17:30"
+      },
+      {
+        "weekday": "Sonntag",
+        "start": "09:00",
+        "end": "15:30"
+      }
+    ]
+  },
+  "totals": {
+    "courses": 35,
+    "oneDay": 29,
+    "twoDay": 6,
+    "points": 314
+  },
+  "booklet": {
+    "title": "Magazin 2027/2028",
+    "pageCount": 36,
+    "contents": [
+      {
+        "title": "Titel",
+        "page": 1
+      },
+      {
+        "title": "Kennst du das?",
+        "page": 4
+      },
+      {
+        "title": "Haltung: fünf Leitsätze",
+        "page": 6
+      },
+      {
+        "title": "Hands-Off auf einen Blick",
+        "page": 8
+      },
+      {
+        "title": "So funktioniert die Akademie",
+        "page": 10
+      },
+      {
+        "title": "Alle 35 Module auf einen Blick",
+        "page": 12
+      },
+      {
+        "title": "Kapitel 1 · Das Warum",
+        "page": 14
+      },
+      {
+        "title": "Kapitel 2 · Das Wie",
+        "page": 16
+      },
+      {
+        "title": "Kapitel 3 · Das Wer",
+        "page": 18
+      },
+      {
+        "title": "Kapitel 4 · Die Praxis",
+        "page": 20
+      },
+      {
+        "title": "Kapitel 5 · Der Ausblick",
+        "page": 22
+      },
+      {
+        "title": "Wirkung sichtbar machen",
+        "page": 24
+      },
+      {
+        "title": "Fortbildungspunkte",
+        "page": 25
+      },
+      {
+        "title": "Lernen in Freiburg",
+        "page": 26
+      },
+      {
+        "title": "Termine 2027 bis 2029",
+        "page": 28
+      },
+      {
+        "title": "Preise und Inhouse",
+        "page": 30
+      },
+      {
+        "title": "Anmeldung und häufige Fragen",
+        "page": 32
+      },
+      {
+        "title": "Partner",
+        "page": 34
+      }
+    ]
+  }
+}

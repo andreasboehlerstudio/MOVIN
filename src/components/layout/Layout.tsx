@@ -1,4 +1,5 @@
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
+import { academyPreviewEnabled } from '../../features/academy/preview';
 import Header from './Header';
 import Footer from './Footer';
 import AIChatbot from './AIChatbot';
@@ -21,6 +22,9 @@ function FloatingCTA() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation();
+  const isAcademy = academyPreviewEnabled && /^\/akademie\/?$/.test(pathname);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -28,8 +32,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <FloatingCTA />
-      <AIChatbot />
+      {!isAcademy && <FloatingCTA />}
+      {!isAcademy && <AIChatbot />}
     </div>
   );
 }

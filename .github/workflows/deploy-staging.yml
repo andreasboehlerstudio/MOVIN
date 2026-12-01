@@ -51,6 +51,7 @@ jobs:
 
       - name: Build website
         env:
+          VITE_MOVIN_AKADEMIE_PREVIEW: 'true'
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
         run: npm run build
 

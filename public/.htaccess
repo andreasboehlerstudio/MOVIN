@@ -64,6 +64,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^standorte/(?:physiotherapie-freiburg-lorettoberg|physiotherapie-freiburg-mooswald|physiotherapie-europa-park-rust)/?$ /index.html [L]
   RewriteRule ^digital/(?:movin-app|ki-physiotherapie|anamnesebogen)/?$ /index.html [L]
 
+  RewriteCond %{HTTP_HOST} ^staging\.movin-freiburg\.de$ [NC]
+  RewriteRule ^akademie/?$ /index.html [L]
+
   RewriteRule ^ - [R=404,L]
 </IfModule>
 

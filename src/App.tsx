@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
@@ -26,6 +27,10 @@ import CtaTransition from './components/effects/CtaTransition';
 import InitialLoader from './components/effects/InitialLoader';
 import GoogleAnalytics from './components/analytics/GoogleAnalytics';
 
+const Akademie = import.meta.env.DEV || import.meta.env.VITE_MOVIN_AKADEMIE_PREVIEW === 'true'
+  ? lazy(() => import('./pages/Akademie'))
+  : null;
+
 export default function App() {
   return (
     <>
@@ -53,6 +58,13 @@ export default function App() {
           <Route path="ueber-uns" element={<UeberUns />} />
           <Route path="stadtbeste-physiotherapie" element={<StadtbestePhysiotherapie />} />
           <Route path="karriere" element={<Karriere />} />
+          {Akademie && (
+            <Route path="akademie" element={
+              <Suspense fallback={<div className="container-custom py-10" role="status">Akademie wird geladen …</div>}>
+                <Akademie />
+              </Suspense>
+            } />
+          )}
           <Route path="faq" element={<Faq />} />
           <Route path="kontakt" element={<Kontakt />} />
           <Route path="termin" element={<Termin />} />

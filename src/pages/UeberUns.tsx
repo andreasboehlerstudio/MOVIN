@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
+import { academyPreviewEnabled } from '../features/academy/preview';
 import { Users, Target, Heart, ShieldCheck, Lightbulb, Award, Calendar, MapPin, Activity } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import Logo from '../components/common/Logo';
@@ -199,6 +200,9 @@ export default function UeberUns() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">Unsere Werte</h2>
             <p className="text-lg text-dark/70">Was uns antreibt und was uns besonders macht.</p>
+            {academyPreviewEnabled && (
+              <Link to="/akademie" className="btn-outline mt-5">Fortbildungen der MOVIN Akademie</Link>
+            )}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[

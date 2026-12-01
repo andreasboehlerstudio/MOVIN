@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { Menu, X, ChevronDown, Phone, Calendar, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../common/Logo';
+import { academyPreviewEnabled } from '../../features/academy/preview';
 import { useTheme } from '../../contexts/ThemeContext';
 
 export default function Header() {
@@ -59,6 +60,7 @@ export default function Header() {
     { name: 'Training', path: '/training' },
     { name: 'Über uns', path: '/ueber-uns' },
     { name: 'Karriere', path: '/karriere' },
+    ...(academyPreviewEnabled ? [{ name: 'Akademie', path: '/akademie' }] : []),
   ];
 
   return (
@@ -76,7 +78,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center gap-8">
+        <nav className={'hidden xl:flex items-center ' + (academyPreviewEnabled ? 'gap-5 2xl:gap-8' : 'gap-8')}>
           {navLinks.map((link) => (
             <div key={link.name} className="relative group">
               <Link 
