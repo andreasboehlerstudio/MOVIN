@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, BookOpen, CalendarDays, CheckCircle2, Clock3, GraduationCap, List, MapPin, Search, X } from 'lucide-react';
 import SEO from '../components/seo/SEO';
+import Logo from '../components/common/Logo';
 import { AcademyInformation, AcademyPractice, academyCoursePrices } from '../features/academy/AcademySections';
 import programme from '../features/academy/akademie-data.json';
 
@@ -383,6 +384,26 @@ export default function Akademie() {
       </section>
 
       <AcademyInformation onInhouse={showInhouse} />
+
+      <section id="akademie-cta" aria-labelledby="academy-cta-title" className="cta-footer-gradient scroll-mt-24 py-16 text-center text-white md:py-20">
+        <div className="container-custom max-w-3xl">
+          <div className="mb-6 flex justify-center">
+            <Logo className="h-12 w-auto" variant="white" />
+          </div>
+          <h2 id="academy-cta-title" className="mb-4 text-white">Bereit für deine nächste Fortbildung?</h2>
+          <p className="mx-auto mb-8 max-w-xl text-white/90">
+            Wähle ein Modul für deinen Praxisalltag oder plane eine Inhouse-Fortbildung für dein Team.
+          </p>
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+            <button type="button" className="btn-cta-cheetah w-full rounded-full px-8 py-4 sm:w-auto" onClick={() => showInterest()}>
+              <span>Interesse vormerken</span>
+            </button>
+            <button type="button" className="min-h-11 px-4 font-bold text-white underline underline-offset-4 hover:text-primary-light" onClick={showInhouse}>
+              Inhouse anfragen
+            </button>
+          </div>
+        </div>
+      </section>
       {overlay?.kind === 'course' ? (
         <CourseDetails course={overlay.course} onInterest={showInterest} onClose={closeOverlay} />
       ) : overlay && (
