@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, BookOpen, CalendarDays, CheckCircle2, Clock3, Gr
 import SEO from '../components/seo/SEO';
 import Logo from '../components/common/Logo';
 import { AcademyInformation, AcademyPractice, academyCoursePrices } from '../features/academy/AcademySections';
+import AcademyInstagram from '../features/academy/AcademyInstagram';
 import programme from '../features/academy/akademie-data.json';
 
 type Course = (typeof programme.courses)[number];
@@ -384,6 +385,8 @@ export default function Akademie() {
       </section>
 
       <AcademyInformation onInhouse={showInhouse} />
+
+      <AcademyInstagram />
 
       <section id="akademie-cta" aria-labelledby="academy-cta-title" className="cta-footer-gradient scroll-mt-24 py-16 text-center text-white md:py-20">
         <div className="container-custom max-w-3xl">
