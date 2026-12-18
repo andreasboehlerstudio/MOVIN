@@ -65,7 +65,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^digital/(?:movin-app|ki-physiotherapie|anamnesebogen)/?$ /index.html [L]
 
   RewriteCond %{HTTP_HOST} ^staging\.movin-freiburg\.de$ [NC]
-  RewriteRule ^akademie/?$ /index.html [L]
+  RewriteRule ^(?:akademie|training/movin-sports)/?$ /index.html [L]
 
   RewriteRule ^ - [R=404,L]
 </IfModule>
