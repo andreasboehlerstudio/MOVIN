@@ -15,6 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import AcademyBooklet from './AcademyBooklet';
+import programme from './akademie-data.json';
 
 const audiences = [
   { icon: Briefcase, title: 'Physiotherapeut:innen', text: 'Wähle die offenen Module, die zu deinen Fällen und deinem Arbeitsalltag passen.' },
@@ -27,17 +28,17 @@ const examples = [
   {
     label: 'Modul 1.1',
     title: 'Kontextfaktoren, Placebo und Nocebo',
-    text: 'Du gestaltest die ersten fünf Minuten der Erstbehandlung bewusst. Du erfragst Erwartungen, erklärst den Befund und greifst Formulierungen auf, die unnötig verunsichern können.',
+    text: 'Du gestaltest die ersten fünf Minuten jeder Erstbehandlung bewusst.',
   },
   {
     label: 'Modul 2.1',
     title: 'Sprache, die wirkt',
-    text: 'Du ersetzt drei typische Nocebo-Formulierungen durch verständliche Alternativen und erklärst einen häufigen Befund mit einer passenden Metapher.',
+    text: 'Du ersetzt drei Nocebo-Sätze durch bessere Alternativen.',
   },
   {
     label: 'Modul 3.2',
     title: 'Outcome-Messung',
-    text: 'Du erhebst ein passendes patientenberichtetes Ergebnismaß (PROM) zu Beginn und zum Abschluss und ordnest die Veränderung anhand einer relevanten Schwelle ein.',
+    text: 'Du erhebst bei jedem neuen Patienten einen Fragebogen am Anfang und am Ende.',
   },
 ];
 
@@ -47,7 +48,7 @@ const exampleSchedule = [
   ['11:00', 'Üben in Kleingruppen'],
   ['12:30', 'Mittagessen'],
   ['13:30', 'Fallarbeit mit Fällen aus der eigenen Praxis'],
-  ['15:30', 'Transfer in den Praxisalltag'],
+  ['15:30', 'Dein Montag danach'],
   ['16:30', 'Ende'],
 ];
 
@@ -77,7 +78,7 @@ const inhousePrices = [
 const principles = [
   ['Zwischen den Terminen zählt der Alltag', 'Die Akademie zeigt dir, wie du Übungen und Vereinbarungen mit Patient:innen alltagstauglich machst.'],
   ['Patient:innen entscheiden mit', 'Ihr vereinbart Ziele, Aufgaben und nächste Schritte gemeinsam.'],
-  ['Ergebnisse werden erfasst', 'Standardisierte Scores helfen, Veränderungen im Verlauf einzuordnen.'],
+  ['Was wir nicht erfassen, können wir nicht behaupten.', 'Wir beachten den Kontext jedes Menschen und machen ihn sichtbar: Erwartungen, Alltag, Ziele.'],
   ['Hands-on und Hands-off ergänzen sich', 'Technik, Sprache, Beziehung und aktive Beteiligung greifen im Behandlungsalltag ineinander.'],
   ['Digitale Werkzeuge schaffen Zeit fürs Gespräch', 'Strukturierte Fragebögen erleichtern es, relevante Informationen zu dokumentieren und zu besprechen.'],
 ];
@@ -105,7 +106,7 @@ const travel = [
 
 const faqs = [
   ['Muss ich alle Module buchen?', 'Jedes Modul ist einzeln geplant. Du stellst dir dein Programm passend zu deinen Interessen zusammen.'],
-  ['Gibt es Fortbildungspunkte?', 'Vorgesehen sind vorbehaltlich der Anerkennung 8 Punkte für Tagesmodule und 15 für Zweitagesmodule. Modul 5.3 Process Physio ist ohne Punkte geplant. Eine Teilnahmebescheinigung ist vorgesehen.'],
+  ['Gibt es Fortbildungspunkte?', 'Vorgesehen sind vorbehaltlich der Anerkennung 8 Punkte für Tagesmodule und 15 für Zweitagesmodule. Die Fortbildungspunkte für Modul 5.3 Process Physio sind in Prüfung. Eine Teilnahmebescheinigung ist vorgesehen.'],
   ['Brauche ich Vorkenntnisse?', 'Die Module bauen nicht aufeinander auf. Du kannst direkt mit dem Thema starten, das dich interessiert.'],
   ['Kann meine Praxis die Rechnung übernehmen?', 'Im geplanten Ablauf kannst du bei der Anmeldung die Rechnungsadresse deiner Praxis oder Klinik angeben.'],
   ['Was passiert, wenn ein Modul ausfällt?', 'Ein Modul ist ab sechs Teilnehmenden geplant. Für eine Absage durch den Veranstalter sieht der Entwurf die vollständige Rückerstattung vor. Die Teilnahmebedingungen werden noch abgestimmt.'],
@@ -151,11 +152,11 @@ export function AcademyPractice() {
           <div className="grid gap-6 border-t border-border pt-5 pb-6 sm:grid-cols-2">
             <div className="space-y-4">
               <div>
-                <h4 className="text-lg">29 Tagesmodule</h4>
+                <h4 className="text-lg">{programme.totals.oneDay} Tagesmodule</h4>
                 <p className="mt-1 text-base">Samstag, 09:00 bis 16:30 Uhr</p>
               </div>
               <div>
-                <h4 className="text-lg">6 Zweitagesmodule</h4>
+                <h4 className="text-lg">{programme.totals.twoDay} Zweitagesmodule</h4>
                 <p className="mt-1 text-base">Samstag, 10:00 bis 17:30 Uhr<br />Sonntag, 09:00 bis 15:30 Uhr</p>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300">Pausen und Verpflegung sind eingeplant. Ein Modul ist ab sechs Teilnehmenden vorgesehen.</p>
@@ -211,6 +212,7 @@ function AcademyPrices({ onInhouse }: { onInhouse: () => void }) {
           <div>
             <h3 id="academy-inhouse-heading">Inhouse für Praxen und Kliniken</h3>
             <p className="mt-3">Ihr arbeitet in euren Räumen an euren Fällen und entwickelt gemeinsame Standards, die alle im Team anwenden können.</p>
+            <p className="mt-4 break-words text-sm">Anfragen: <a className="font-semibold underline" href="mailto:akademie@movin-freiburg.de">akademie@movin-freiburg.de</a> · Telefon <a className="whitespace-nowrap font-semibold underline" href="tel:+497617073366">0761 7073366</a></p>
             <button type="button" className="btn-secondary mt-6 gap-2" onClick={onInhouse}>Inhouse anfragen <ArrowRight aria-hidden="true" className="size-4" /></button>
           </div>
           <div className="rounded-2xl bg-white/80 p-5 dark:bg-[#0d122b]">
@@ -238,7 +240,7 @@ function AcademyApproach() {
           <div>
             <h2 id="academy-approach-heading">Unser fachlicher Ansatz</h2>
             <p className="mt-4">Die Akademie verbindet physiotherapeutisches Handwerk mit Zusammenarbeit, verständlicher Sprache und strukturierter Ergebnismessung.</p>
-            <p className="mt-4">Unser Ziel ist, den Beitrag der Physiotherapie im Versorgungsalltag sichtbar zu machen. Langfristig möchte MOVIN damit zu einer Diskussion beitragen, in der Ergebnisse auch bei der Vergütung eine Rolle spielen.</p>
+            <p className="mt-4">Wir machen Physiotherapie selbstbewusst: mit Therapeut:innen, die wissen, dass Worte, Beziehung und Kontext genauso wirken wie ihre Hände, und die diese Wirkung zeigen können.</p>
             <p className="mt-5 text-sm text-slate-600 dark:text-slate-300">Die Profile der fachlichen Leitung und der Dozierenden sowie Informationen zu Partnern folgen nach Freigabe.</p>
           </div>
           <article className="card-base p-6 sm:p-8">
@@ -261,7 +263,7 @@ function AcademyApproach() {
               <ChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180" />
             </summary>
             <div className="border-t border-border pt-5 pb-6">
-              <p className="text-base">Die Module orientieren sich unter anderem am Fachbuch <em>Hands-off in der Physiotherapie</em> von Hannu Luomajoki und Christoph Schwertfellner (Hrsg., Thieme 2025). Hands-Off heißt für MOVIN, Patient:innen aktiv einzubeziehen.</p>
+              <p className="text-base">Die Module orientieren sich unter anderem am Fachbuch <em>Hands-off in der Physiotherapie</em> von Hannu Luomajoki und Christoph Schwertfellner (Hrsg., Thieme 2025). Hands-Off heißt nicht: Hände weg. Es heißt, dass deine Patient:innen verstehen, was passiert, mitentscheiden und wissen, was sie selbst tun können. So wirkt die Behandlung weiter, auch zwischen den Terminen.</p>
               <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {models.map(([title, description]) => (
                   <div key={title} className="rounded-2xl bg-light p-4">
@@ -287,24 +289,42 @@ function AcademyApproach() {
 
           <details id="wirkung" className="group card-base scroll-mt-32 px-5">
             <summary className="flex cursor-pointer list-none justify-between gap-3 py-4 font-bold text-secondary marker:hidden dark:text-white [&::-webkit-details-marker]:hidden">
-              Wie MOVIN Veränderungen im Praxisalltag dokumentiert
+              Wie MOVIN Veränderungen dokumentiert
               <ChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180" />
             </summary>
             <div className="border-t border-border pt-5 pb-6">
-              <p className="text-base">MOVIN nutzt digitale Anamnese- und Ergebnisbögen. Eine interne, anonymisierte Auswertung aus dem Zeitraum 01.08. bis 15.11.2026 beschreibt die Angaben aus der Praxis.</p>
-              <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+              <h4 className="text-lg">Am Anfang: 409 Erstaufnahmen</h4>
+              <p className="mt-2 text-base">Neben dem körperlichen Befund halten wir fest, ob die Beschwerden vor allem körperlich, psychisch oder sozial geprägt sind.</p>
+              <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 {[
-                  ['5,3 / 10', 'Schmerz beim Eingang, 409 Bögen'],
-                  ['6,4 / 10', 'Schmerz zu Beginn, rückblickend in 84 Abschlussbögen'],
-                  ['3,2 / 10', 'Schmerz am Ende, in denselben 84 Abschlussbögen'],
+                  ['58 %', 'körperlich'],
+                  ['22 %', 'psychisch'],
+                  ['10 %', 'sozial'],
+                  ['8 %', 'gemischt'],
+                  ['2 %', 'offen'],
                 ].map(([value, label]) => (
-                  <div key={value} className="flex flex-col-reverse rounded-2xl bg-light p-4">
+                  <div key={label} className="flex flex-col-reverse rounded-2xl bg-light p-4">
                     <dt className="mt-1 text-sm">{label}</dt>
                     <dd className="font-heading text-2xl font-bold text-secondary dark:text-white">{value}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-sm">Eingangs- und Abschlussbögen wurden personenbezogen unabhängig voneinander ausgewertet. Das Ergebnis kann unter anderem den natürlichen Verlauf und die Zusammensetzung der Stichproben widerspiegeln. Ein ursächlicher Behandlungseffekt lässt sich aus dieser Auswertung nicht ableiten.</p>
+              <p className="mt-4 text-sm">27 % zeigen psychosoziale Warnzeichen (Yellow Flags), 15 % eine belastende Arbeitssituation (Blue Flags).</p>
+              <h4 className="mt-7 text-lg">Am Ende: Schmerz im Schnitt halbiert</h4>
+              <p className="mt-2 text-base">Schmerz von 6,4 auf 3,2. Ab etwa 2 Punkten spüren Patient:innen eine deutliche Besserung, hier sind es gut 3 Punkte.</p>
+              <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+                {[
+                  ['Fast 9 von 10', 'haben am Ende weniger Schmerz'],
+                  ['8 von 10', 'können ihren Beruf ausüben (vorher 6 von 10)'],
+                  ['2 von 3', 'erreichen ihr persönliches Therapieziel'],
+                ].map(([value, label]) => (
+                  <div key={value} className="flex flex-col-reverse rounded-2xl bg-mint p-4 dark:bg-primary/10">
+                    <dt className="mt-1 text-sm">{label}</dt>
+                    <dd className="font-heading text-xl font-bold text-secondary dark:text-white">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">Interne Auswertung MOVIN Physiotherapie, 01.08. bis 15.11.2026, 409 Erstaufnahmen, 84 abgeschlossene Therapien, anonymisiert. Die Einordnung körperlich, psychisch, sozial ist eine Einschätzung der Therapeut:innen. Ein Teil der Besserung ist natürlicher Verlauf: 3 von 10 merken schon vor dem ersten Termin eine Besserung. Erhoben mit der Process Physio App. Ein ursächlicher Behandlungseffekt lässt sich aus dieser Auswertung nicht ableiten.</p>
             </div>
           </details>
         </div>
@@ -320,7 +340,7 @@ function AcademyParticipation() {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div id="fortbildungspunkte" className="scroll-mt-32">
             <h2>Fortbildungspunkte</h2>
-            <p className="mt-4">Geplant sind 8 Punkte pro Tagesmodul und 15 pro Zweitagesmodul. Das Programm sieht insgesamt 314 Punkte vor, vorbehaltlich der Anerkennung. Modul 5.3 Process Physio ist ohne Punkte vorgesehen.</p>
+            <p className="mt-4">Geplant sind 8 Punkte pro Tagesmodul und 15 pro Zweitagesmodul, vorbehaltlich der Anerkennung. Das Magazin sieht insgesamt 274 Punkte vor. Für 266 Punkte gilt die bisherige Planung, weitere 8 Punkte für Modul 5.3 Process Physio sind in Prüfung.</p>
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Ein Fortbildungspunkt entspricht 45 Minuten Unterricht. Eine Teilnahmebescheinigung mit den Nachweisangaben ist vorgesehen.</p>
           </div>
           <div>

@@ -11,7 +11,8 @@ type PreviewForm = { kind: 'interest'; course?: Course } | { kind: 'inhouse' };
 type AcademyOverlay = PreviewForm | { kind: 'course'; course: Course };
 type CatalogueView = 'catalogue' | 'calendar';
 
-const heroImage = '/images/ueber-uns/salutogenese-movin.jpg';
+const heroImage = '/images/akademie/fortbildung-seminar.webp';
+const monthLabel = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const localDate = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function courseDate(course: Course) {
@@ -37,7 +38,7 @@ function CourseCard({ course, onDetails }: { course: Course; onDetails: (course:
       </p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-          {course.points === 0 ? 'Ohne Fortbildungspunkte geplant' : course.points + ' Fortbildungspunkte vorgesehen'}
+          {course.id === '5.3' ? 'Fortbildungspunkte in Prüfung' : course.points + ' Fortbildungspunkte vorgesehen'}
         </span>
         <button type="button" className="inline-flex min-h-11 items-center gap-1.5 text-left text-sm font-bold text-[#08747a] hover:underline dark:text-primary-light" onClick={() => onDetails(course)}>
           Kursdetails ansehen <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -104,7 +105,7 @@ function CourseDetails({ course, onInterest, onClose }: {
           <dt className="font-bold text-secondary dark:text-white">Vorgesehene Konditionen</dt>
           <dd className="mt-1">{price.standard} regulär</dd>
           {price.options.map(([label, amount]) => <dd key={label}>{label} · {amount}</dd>)}
-          <dd className="mt-1">{course.points === 0 ? 'Ohne Fortbildungspunkte geplant' : course.points + ' Fortbildungspunkte vorbehaltlich der Anerkennung'}</dd>
+          <dd className="mt-1">{course.id === '5.3' ? 'Fortbildungspunkte in Prüfung' : course.points + ' Fortbildungspunkte vorbehaltlich der Anerkennung'}</dd>
         </div>
         <div>
           <dt className="font-bold text-secondary dark:text-white">Quellen und Literatur</dt>
@@ -222,7 +223,7 @@ export default function Akademie() {
     <>
       <SEO
         title="MOVIN Akademie | Fortbildungen für Physiotherapie in Freiburg"
-        description="35 einzeln buchbare Fortbildungsmodule in Freiburg. Programm, Termine und Inhouse-Angebote der MOVIN Akademie."
+        description={programme.totals.courses + " einzeln buchbare Fortbildungsmodule in Freiburg. Programm, Termine und Inhouse-Angebote der MOVIN Akademie."}
         canonical={window.location.origin + '/akademie/'}
         appendSiteName={false}
         noindex
@@ -251,10 +252,13 @@ export default function Akademie() {
           <div className="relative min-w-0">
             <div className="absolute -bottom-2 -right-2 top-7 left-7 rounded-[2rem] bg-gradient-teal-mint opacity-45 sm:-bottom-3 sm:-right-3" aria-hidden="true" />
             <figure className="relative overflow-hidden rounded-[2rem] border border-primary/15 bg-white shadow-xl dark:bg-[#0d122b]">
-              <img src={heroImage} alt="Aktive therapeutische Begleitung bei MOVIN" className="aspect-[16/9] w-full object-cover object-center lg:aspect-[4/3]" fetchPriority="high" />
-              <figcaption className="grid grid-cols-2 divide-x divide-border border-t border-border">
-                <div className="px-4 py-3 sm:px-6"><strong className="block font-heading text-2xl leading-tight text-secondary dark:text-white">35 Module</strong><span className="text-xs font-medium">Einzeln buchbar</span></div>
+              <img src={heroImage} alt="Kleine Seminargruppe bei einer physiotherapeutischen Fortbildung" className="aspect-[16/9] w-full object-cover object-center lg:aspect-[4/3]" fetchPriority="high" />
+              <figcaption className="border-t border-border">
+                <p className="px-4 pt-2 text-xs text-slate-500 sm:px-6 dark:text-slate-400">Symbolbild (KI-generiert)</p>
+                <div className="grid grid-cols-2 divide-x divide-border">
+                <div className="px-4 py-3 sm:px-6"><strong className="block font-heading text-2xl leading-tight text-secondary dark:text-white">{programme.totals.courses} Module</strong><span className="text-xs font-medium">Einzeln buchbar</span></div>
                 <div className="px-4 py-3 sm:px-6"><strong className="block font-heading text-2xl leading-tight text-secondary dark:text-white">5 Kapitel</strong><span className="text-xs font-medium">In zwei Programmjahren</span></div>
+                </div>
               </figcaption>
             </figure>
           </div>
@@ -264,13 +268,25 @@ export default function Akademie() {
       <nav aria-label="Auf dieser Akademieseite" className="border-b border-border bg-white dark:bg-[#0d122b]">
         <div className="container-custom flex flex-wrap gap-x-5 gap-y-1 py-2">
           {[
-            ['programm', 'Kursprogramm'], ['termine', 'Termine'], ['heft', 'Programmheft'],
+            ['film', 'Video'], ['programm', 'Kursprogramm'], ['termine', 'Termine'], ['heft', 'Programmheft'],
             ['praxis', 'Praxisnutzen'], ['preise', 'Preise'], ['inhouse', 'Inhouse'], ['ansatz', 'Unser Ansatz'], ['faq', 'FAQ'],
           ].map(([id, label]) => (
             <a key={id} href={'#' + id} onClick={id === 'programm' ? () => setView('catalogue') : id === 'termine' ? () => setView('calendar') : undefined} className="inline-flex min-h-10 items-center text-sm font-semibold text-secondary hover:text-[#08747a] hover:underline dark:text-white dark:hover:text-primary-light">{label}</a>
           ))}
         </div>
       </nav>
+
+      <section id="film" aria-labelledby="academy-film-heading" className="scroll-mt-24 border-b border-border bg-light py-12 md:py-16">
+        <div className="container-custom">
+          <h2 id="academy-film-heading" className="mb-6">Die MOVIN Akademie im Video</h2>
+          <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-[#0a0f4d] shadow-lg">
+            <video controls playsInline preload="none" poster="/images/akademie/film-poster.webp" aria-label="MOVIN Akademie – Vorstellung 2027/2028" className="block aspect-video w-full">
+              <source src="/videos/akademie/movin-akademie-2027-2028.mp4" type="video/mp4" />
+              Dein Browser unterstützt dieses Video nicht. <a href="/videos/akademie/movin-akademie-2027-2028.mp4">Video öffnen</a>.
+            </video>
+          </div>
+        </div>
+      </section>
 
       <AcademyPractice />
 
@@ -282,6 +298,14 @@ export default function Akademie() {
               <p className="mt-2">Wähle die Themen, die zu deinem Praxisalltag passen. Termine und Fortbildungspunkte sind vorläufig.</p>
             </div>
             <button type="button" className="btn-outline px-5 py-2.5" onClick={() => showInterest()}>Interesse vormerken</button>
+          </div>
+          <div className="mb-5 grid gap-2 sm:grid-cols-2">
+            {programme.programYears.map((item) => (
+              <div key={item.id} className="card-base px-4 py-3 text-sm">
+                <strong className="text-secondary dark:text-white">Programmjahr {item.id} · {item.courseCount} Module</strong>
+                <p className="mt-1">{monthLabel.format(new Date(item.startMonth + '-01'))} bis {monthLabel.format(new Date(item.endMonth + '-01'))}</p>
+              </div>
+            ))}
           </div>
           <div id="termine" className="mb-4 scroll-mt-30">
             <div aria-label="Programmansicht" role="group" className="inline-flex gap-1 rounded-full border border-border bg-white p-1 dark:bg-[#0d122b]">
@@ -323,7 +347,7 @@ export default function Akademie() {
               Programmjahr
               <select className={filterClass} value={year} onChange={(event) => setYear(event.target.value)}>
                 <option value="">Alle Jahre</option>
-                {programme.programYears.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+                {programme.programYears.map((item) => <option key={item.id} value={item.id}>{item.label} · {item.courseCount} Module</option>)}
               </select>
             </label>
             <label className="block min-w-0 text-sm font-bold text-secondary dark:text-white">

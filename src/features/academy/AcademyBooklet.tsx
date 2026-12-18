@@ -101,9 +101,9 @@ export default function AcademyBooklet() {
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="academy-booklet-title">Das Programmheft zum Blättern</h2>
-            <p className="mt-2 max-w-2xl">Alle Module, Termine und Preise auf 36 Seiten. Wähle eine Seite aus, um sie zu vergrößern.</p>
+            <p className="mt-2 max-w-2xl">Alle 29 Module, Termine und Preise im originalen 32-seitigen Innenteil des Magazins 2027/2028. Wähle eine Seite aus, um sie zu vergrößern.</p>
           </div>
-          <a href={pdfUrl} download="MOVIN-Akademie-Programmheft.pdf" className="btn-outline gap-2 px-5 py-2.5">
+          <a href={pdfUrl} download="MOVIN_Akademie_Magazin_Innenteil_32S_216x303.pdf" className="btn-outline gap-2 px-5 py-2.5">
             <ArrowDownToLine aria-hidden="true" className="size-4" /> PDF herunterladen
           </a>
         </div>
