@@ -27,6 +27,10 @@ import CtaTransition from './components/effects/CtaTransition';
 import InitialLoader from './components/effects/InitialLoader';
 import GoogleAnalytics from './components/analytics/GoogleAnalytics';
 
+const MovinSports = import.meta.env.DEV || import.meta.env.VITE_MOVIN_SPORTS_PREVIEW === 'true'
+  ? lazy(() => import('./pages/MovinSports'))
+  : null;
+
 const Akademie = import.meta.env.DEV || import.meta.env.VITE_MOVIN_AKADEMIE_PREVIEW === 'true'
   ? lazy(() => import('./pages/Akademie'))
   : null;
@@ -54,6 +58,13 @@ export default function App() {
           <Route path="digital/anamnesebogen" element={<Anamnesebogen />} />
 
           <Route path="training" element={<Training />} />
+          {MovinSports && (
+            <Route path="training/movin-sports" element={
+              <Suspense fallback={<div className="container-custom py-10" role="status">MOVIN Sports wird geladen …</div>}>
+                <MovinSports />
+              </Suspense>
+            } />
+          )}
           <Route path="stationaere-versorgung" element={<StationaereVersorgung />} />
           <Route path="ueber-uns" element={<UeberUns />} />
           <Route path="stadtbeste-physiotherapie" element={<StadtbestePhysiotherapie />} />

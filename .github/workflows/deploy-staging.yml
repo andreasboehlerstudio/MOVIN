@@ -52,6 +52,7 @@ jobs:
       - name: Build website
         env:
           VITE_MOVIN_AKADEMIE_PREVIEW: 'true'
+          VITE_MOVIN_SPORTS_PREVIEW: 'true'
           VITE_ACADEMY_INSTAGRAM_FEED_URL: ${{ vars.VITE_ACADEMY_INSTAGRAM_FEED_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
         run: npm run build

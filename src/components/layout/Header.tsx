@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown, Phone, Calendar, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../common/Logo';
 import { academyPreviewEnabled } from '../../features/academy/preview';
+import { sportsPreviewEnabled } from '../../features/sports/preview';
 import { useTheme } from '../../contexts/ThemeContext';
 
 export default function Header() {
@@ -57,7 +58,11 @@ export default function Header() {
         { name: 'Anamnesebogen', path: '/digital/anamnesebogen' },
       ]
     },
-    { name: 'Training', path: '/training' },
+    {
+      name: 'Training',
+      path: '/training',
+      dropdown: sportsPreviewEnabled ? [{ name: 'MOVIN Sports', path: '/training/movin-sports' }] : undefined,
+    },
     { name: 'Über uns', path: '/ueber-uns' },
     { name: 'Karriere', path: '/karriere' },
     ...(academyPreviewEnabled ? [{ name: 'Akademie', path: '/akademie' }] : []),
@@ -95,7 +100,7 @@ export default function Header() {
               
               {/* Dropdown */}
               {link.dropdown && (
-                <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 w-56">
+                <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 w-56">
                   <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-border dark:border-slate-800 py-2 flex flex-col">
                     {link.dropdown.map((item) => (
                       <Link

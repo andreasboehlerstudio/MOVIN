@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import Logo from '../components/common/Logo';
+import { sportsPreviewEnabled } from '../features/sports/preview';
 
 export default function Training() {
   const schema = {
@@ -104,7 +105,7 @@ export default function Training() {
     },
     {
       id: 'return-to-sport',
-      title: 'Return to Work / Sport / Competition',
+      title: sportsPreviewEnabled ? 'MOVIN Sports – Return to Work / Sport / Competition' : 'Return to Work / Sport / Competition',
       tag: 'Sichere Rückführung nach Belastungspause',
       icon: Target,
       desc: 'Mit individuellen Testungen sichern wir die Rückkehr in Arbeit, Sport oder Wettkampf ab. Beweglichkeit, Muskelkraft, Reaktionskraft, Sprungkraft und Ausdauer werden strukturiert geprüft und verständlich ausgewertet.',
@@ -116,8 +117,8 @@ export default function Training() {
       ],
       image: '/images/training/skillcourt-reha-stability-test-mann.webp',
       imageAlt: 'Y-Balance Test zur sicheren Rückführung in Arbeit, Sport und Wettkampf',
-      infoTitle: 'Drei Stufen, passender Aufwand',
-      info: 'Je nach Ziel unterscheiden sich Testumfang und Zeitaufwand. Return to Sport orientiert sich an der bestehenden Analyse von ca. 75 Minuten; Work und Competition werden passend zum Belastungsprofil geplant.',
+      infoTitle: sportsPreviewEnabled ? 'Vier Tests, passend zum Ziel' : 'Drei Stufen, passender Aufwand',
+      info: sportsPreviewEnabled ? 'Vier Tests von 30 bis 90 Minuten, mit persönlichem Bericht und klaren nächsten Schritten. Alle Preise und Testorte findest du bei MOVIN Sports.' : 'Je nach Ziel unterscheiden sich Testumfang und Zeitaufwand. Return to Sport orientiert sich an der bestehenden Analyse von ca. 75 Minuten; Work und Competition werden passend zum Belastungsprofil geplant.',
       badge: 'Work, Sport, Competition'
     },
     {
@@ -300,6 +301,7 @@ export default function Training() {
                     
                     {/* Content & Highlights */}
                     <div className="lg:col-span-5">
+                      {sportsPreviewEnabled && offering.id === 'return-to-sport' && <img src="/images/sports/movin-sports-logo.webp" alt="MOVIN Sports" className="mb-5 h-auto w-44 dark:rounded-lg dark:bg-white dark:p-2" loading="lazy" />}
                       <span className="text-xs font-bold text-primary tracking-widest uppercase block mb-1">{offering.tag}</span>
                       <h3 className="text-2xl md:text-3xl font-bold text-secondary mb-4 flex items-center gap-2.5">
                         <IconComp className="w-7 h-7 text-primary" /> {offering.title}
@@ -364,10 +366,10 @@ export default function Training() {
                               </p>
                             </div>
                             <Link
-                              to="/termin/"
+                              to={sportsPreviewEnabled && offering.id === 'return-to-sport' ? '/training/movin-sports/' : '/termin/'}
                               className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-primary shrink-0"
                             >
-                              Einstieg buchen <ChevronRight className="w-4 h-4" />
+                              {sportsPreviewEnabled && offering.id === 'return-to-sport' ? 'MOVIN Sports – Tests und Preise' : 'Einstieg buchen'} <ChevronRight className="w-4 h-4" />
                             </Link>
                           </div>
                         </div>
