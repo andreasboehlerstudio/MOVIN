@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowDown, ArrowRight, BookOpen, CalendarDays, CheckCircle2, Clock3, GraduationCap, List, MapPin, Search, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, GraduationCap, List, MapPin, Search, X } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import Logo from '../components/common/Logo';
 import { AcademyInformation, AcademyPractice, academyCoursePrices } from '../features/academy/AcademySections';
@@ -23,7 +23,7 @@ function courseDate(course: Course) {
 
 function CourseCard({ course, onDetails }: { course: Course; onDetails: (course: Course) => void }) {
   return (
-    <article id={'modul-' + course.id.replace('.', '-')} className="card-base flex min-w-0 scroll-mt-30 flex-col p-5 sm:p-6">
+    <article id={'modul-' + course.id.replace('.', '-')} className="card-base flex min-w-0 scroll-mt-36 flex-col p-5 sm:p-6">
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
         <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-secondary dark:text-white">Modul {course.id}</span>
         <span className="flex items-center gap-1"><Clock3 className="h-4 w-4" aria-hidden="true" />{course.durationDays === 1 ? '1 Tag' : '2 Tage'}</span>
@@ -170,26 +170,55 @@ function AcademyPreviewForm({ form, onClose }: { form: PreviewForm; onClose: () 
 }
 
 const filterClass = 'mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-secondary focus-visible:outline-2 focus-visible:outline-primary dark:border-slate-600 dark:bg-slate-900 dark:text-white';
+const emptyFilters = { chapter: '', year: '', duration: '', query: '' };
+
+function chapterIdForHash(hash: string) {
+  const targetId = hash.slice(1);
+  return programme.chapters.find((item) =>
+    targetId === 'academy-chapter-' + item.id ||
+    targetId.startsWith('modul-' + item.id + '-')
+  )?.id;
+}
 
 export default function Akademie() {
-  const [chapter, setChapter] = useState('');
-  const [year, setYear] = useState('');
-  const [duration, setDuration] = useState('');
-  const [query, setQuery] = useState('');
+  const [filters, setFilters] = useState(emptyFilters);
+  const { chapter, year, duration, query } = filters;
+  const [expandedChapters, setExpandedChapters] = useState<string[]>(() => {
+    const chapterId = chapterIdForHash(window.location.hash);
+    return chapterId ? [chapterId] : [];
+  });
   const [view, setView] = useState<CatalogueView>(() => window.location.hash === '#termine' ? 'calendar' : 'catalogue');
   const [overlay, setOverlay] = useState<AcademyOverlay | null>(null);
 
   useEffect(() => {
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    let scrollFrame = 0;
 
-    function syncView() {
-      if (window.location.hash === '#programm') setView('catalogue');
-      if (window.location.hash === '#termine') setView('calendar');
+    function scrollToHash() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      target?.scrollIntoView({ behavior: 'instant', block: 'start' });
     }
 
+    function syncView() {
+      const hash = window.location.hash;
+      if (hash === '#programm') setView('catalogue');
+      if (hash === '#termine') setView('calendar');
+
+      const chapterId = chapterIdForHash(hash);
+      if (chapterId) {
+        setFilters(emptyFilters);
+        setView('catalogue');
+        setExpandedChapters((current) => current.includes(chapterId) ? current : [...current, chapterId]);
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = requestAnimationFrame(scrollToHash);
+      }
+    }
+
+    scrollToHash();
     window.addEventListener('hashchange', syncView);
-    return () => window.removeEventListener('hashchange', syncView);
+    return () => {
+      window.removeEventListener('hashchange', syncView);
+      cancelAnimationFrame(scrollFrame);
+    };
   }, []);
 
   const showInterest = (course?: Course) => setOverlay({ kind: 'interest', course });
@@ -204,6 +233,14 @@ export default function Akademie() {
     (!duration || course.durationDays.toString() === duration) &&
     (!search || [course.id, course.title, course.summary, course.practicalOutcome].join(' ').toLocaleLowerCase('de').includes(search))
   );
+  const chaptersWithCourses = programme.chapters
+    .map((item) => ({
+      ...item,
+      courses: courses.filter((course) => course.chapterId === item.id),
+    }))
+    .filter((item) => item.courses.length > 0);
+  const allChaptersExpanded = chaptersWithCourses.every((item) => expandedChapters.includes(item.id));
+  const hasFilters = Boolean(chapter || year || duration || search);
   const coursesByMonth = new Map<string, Course[]>();
   for (const course of [...courses].sort((a, b) => a.startDate.localeCompare(b.startDate))) {
     const month = course.startDate.slice(0, 7);
@@ -212,11 +249,26 @@ export default function Akademie() {
     coursesByMonth.set(month, monthCourses);
   }
 
+  function updateFilters(changes: Partial<typeof emptyFilters>) {
+    const nextFilters = { ...filters, ...changes };
+    setFilters(nextFilters);
+    const hasActiveFilters = Boolean(nextFilters.chapter || nextFilters.year || nextFilters.duration || nextFilters.query.trim());
+    setExpandedChapters(hasActiveFilters ? programme.chapters.map((item) => item.id) : []);
+  }
+
   function resetFilters() {
-    setChapter('');
-    setYear('');
-    setDuration('');
-    setQuery('');
+    setFilters(emptyFilters);
+    setExpandedChapters([]);
+  }
+
+  function toggleChapter(chapterId: string) {
+    setExpandedChapters((current) => current.includes(chapterId)
+      ? current.filter((id) => id !== chapterId)
+      : [...current, chapterId]);
+  }
+
+  function toggleAllChapters() {
+    setExpandedChapters(allChaptersExpanded ? [] : chaptersWithCourses.map((item) => item.id));
   }
 
   return (
@@ -265,39 +317,35 @@ export default function Akademie() {
         </div>
       </section>
 
-      <nav aria-label="Auf dieser Akademieseite" className="border-b border-border bg-white dark:bg-[#0d122b]">
-        <div className="container-custom flex flex-wrap gap-x-5 gap-y-1 py-2">
+      <nav aria-label="Auf dieser Akademieseite" className="sticky top-[65px] z-40 border-y border-border bg-white shadow-sm md:top-[73px] dark:bg-[#0d122b]">
+        <div className="container-custom flex items-center gap-x-4 overflow-x-auto py-1 sm:gap-x-6 [scrollbar-width:thin]">
           {[
-            ['film', 'Video'], ['programm', 'Kursprogramm'], ['termine', 'Termine'], ['heft', 'Programmheft'],
-            ['praxis', 'Praxisnutzen'], ['preise', 'Preise'], ['inhouse', 'Inhouse'], ['ansatz', 'Unser Ansatz'], ['faq', 'FAQ'],
+            ['programm', 'Kursprogramm'], ['preise', 'Preise'], ['heft', 'Programmheft'],
+            ['termine', 'Termine'], ['film', 'Video'], ['praxis', 'Praxisnutzen'],
+            ['inhouse', 'Inhouse'], ['ansatz', 'Unser Ansatz'], ['faq', 'FAQ'],
           ].map(([id, label]) => (
-            <a key={id} href={'#' + id} onClick={id === 'programm' ? () => setView('catalogue') : id === 'termine' ? () => setView('calendar') : undefined} className="inline-flex min-h-10 items-center text-sm font-semibold text-secondary hover:text-primary hover:underline dark:text-white dark:hover:text-primary-light">{label}</a>
+            <a
+              key={id}
+              href={'#' + id}
+              onClick={id === 'programm' ? () => setView('catalogue') : id === 'termine' ? () => setView('calendar') : undefined}
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-sm font-semibold text-secondary hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-white dark:hover:text-primary-light"
+            >
+              {label}
+            </a>
           ))}
         </div>
       </nav>
 
-      <section id="film" aria-labelledby="academy-film-heading" className="scroll-mt-24 border-b border-border bg-light py-12 md:py-16">
-        <div className="container-custom">
-          <h2 id="academy-film-heading" className="mb-6">Die MOVIN Akademie im Video</h2>
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-[#0a0f4d] shadow-lg">
-            <video controls playsInline preload="none" poster="/images/akademie/film-poster.webp" aria-label="MOVIN Akademie – Vorstellung 2027/2028" className="block aspect-video w-full">
-              <source src="/videos/akademie/movin-akademie-2027-2028.mp4" type="video/mp4" />
-              Dein Browser unterstützt dieses Video nicht. <a href="/videos/akademie/movin-akademie-2027-2028.mp4">Video öffnen</a>.
-            </video>
-          </div>
-        </div>
-      </section>
-
       <AcademyPractice />
 
-      <section id="programm" className="scroll-mt-24 border-y border-border bg-light py-14 md:py-20" aria-labelledby="academy-programme-title">
+      <section id="programm" className="scroll-mt-36 border-y border-border bg-light py-14 md:py-20" aria-labelledby="academy-programme-title">
         <div className="container-custom">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-3xl">
               <h2 id="academy-programme-title">Kursprogramm</h2>
               <p className="mt-2">Wähle die Themen, die zu deinem Praxisalltag passen. Termine und Fortbildungspunkte sind vorläufig.</p>
             </div>
-            <button type="button" className="btn-outline px-5 py-2.5" onClick={() => showInterest()}>Interesse vormerken</button>
+            <button type="button" className="btn-primary px-5 py-2.5" onClick={() => showInterest()}>Interesse vormerken</button>
           </div>
           <div className="mb-5 grid gap-2 sm:grid-cols-2">
             {programme.programYears.map((item) => (
@@ -307,7 +355,7 @@ export default function Akademie() {
               </div>
             ))}
           </div>
-          <div id="termine" className="mb-4 scroll-mt-30">
+          <div id="termine" className="mb-4 scroll-mt-36">
             <div aria-label="Programmansicht" role="group" className="inline-flex gap-1 rounded-full border border-border bg-white p-1 dark:bg-[#0d122b]">
               {([
                 ['catalogue', 'Kurse', List],
@@ -326,7 +374,7 @@ export default function Akademie() {
                 key={item.id}
                 type="button"
                 aria-pressed={chapter === item.id}
-                onClick={() => setChapter(item.id)}
+                onClick={() => updateFilters({ chapter: item.id })}
                 className={'min-h-11 rounded-full border px-4 text-sm font-semibold ' + (chapter === item.id
                   ? 'border-primary bg-primary/10 text-secondary dark:text-white'
                   : 'border-border bg-white text-secondary hover:border-primary dark:bg-[#0d122b] dark:text-white')}
@@ -340,19 +388,19 @@ export default function Akademie() {
               Module suchen
               <span className="relative block">
                 <Search className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 text-slate-500" aria-hidden="true" />
-                <input type="search" className={filterClass + ' pl-9'} placeholder="z. B. Gesprächsführung" value={query} onChange={(event) => setQuery(event.target.value)} />
+                <input type="search" className={filterClass + ' pl-9'} placeholder="z. B. Gesprächsführung" value={query} onChange={(event) => updateFilters({ query: event.target.value })} />
               </span>
             </label>
             <label className="block min-w-0 text-sm font-bold text-secondary dark:text-white">
               Programmjahr
-              <select className={filterClass} value={year} onChange={(event) => setYear(event.target.value)}>
+              <select className={filterClass} value={year} onChange={(event) => updateFilters({ year: event.target.value })}>
                 <option value="">Alle Jahre</option>
                 {programme.programYears.map((item) => <option key={item.id} value={item.id}>{item.label} · {item.courseCount} Module</option>)}
               </select>
             </label>
             <label className="block min-w-0 text-sm font-bold text-secondary dark:text-white">
               Dauer
-              <select className={filterClass} value={duration} onChange={(event) => setDuration(event.target.value)}>
+              <select className={filterClass} value={duration} onChange={(event) => updateFilters({ duration: event.target.value })}>
                 <option value="">Alle Formate</option>
                 <option value="1">1 Tag</option>
                 <option value="2">2 Tage</option>
@@ -362,22 +410,48 @@ export default function Akademie() {
           <div className="mb-7 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-200" aria-live="polite">{courses.length} {courses.length === 1 ? 'Modul' : 'Module'}</p>
-              {(chapter || year || duration || query) && <button type="button" className="min-h-11 px-2 text-sm font-semibold text-secondary underline hover:text-primary dark:text-white" onClick={resetFilters}>Filter zurücksetzen</button>}
+              {hasFilters && <button type="button" className="min-h-11 px-2 text-sm font-semibold text-secondary underline hover:text-primary dark:text-white" onClick={resetFilters}>Filter zurücksetzen</button>}
             </div>
+            {view === 'catalogue' && chaptersWithCourses.length > 0 && (
+              <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-secondary hover:text-primary dark:text-white" onClick={toggleAllChapters}>
+                {allChaptersExpanded ? 'Alle Kapitel schließen' : 'Alle Kapitel öffnen'}
+                <ChevronDown className={'size-4 transition-transform ' + (allChaptersExpanded ? 'rotate-180' : '')} aria-hidden="true" />
+              </button>
+            )}
           </div>
           {courses.length === 0 ? (
             <div className="card-base p-6"><p>Zu diesen Filtern gibt es keine Module. Ändere die Auswahl oder setze die Filter zurück.</p></div>
           ) : view === 'catalogue' ? (
-            <div className="space-y-9 md:space-y-12">
-              {programme.chapters.map((item) => {
-                const chapterCourses = courses.filter((course) => course.chapterId === item.id);
-                if (!chapterCourses.length) return null;
+            <div className="space-y-3 sm:space-y-4">
+              {chaptersWithCourses.map((item) => {
+                const isExpanded = expandedChapters.includes(item.id);
+                const headingId = 'academy-chapter-' + item.id;
+                const panelId = 'academy-chapter-panel-' + item.id;
                 return (
-                  <section key={item.id} aria-labelledby={'academy-chapter-' + item.id}>
-                    <h3 id={'academy-chapter-' + item.id}>{item.title} <span className="font-medium text-secondary dark:text-white">· {item.subtitle}</span></h3>
-                    <p className="mb-4 mt-2 text-sm sm:text-base">{item.description}</p>
-                    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-                      {chapterCourses.map((course) => <CourseCard key={course.id} course={course} onDetails={showDetails} />)}
+                  <section key={item.id} className="card-base scroll-mt-36" aria-labelledby={headingId}>
+                    <h3 id={headingId} className="scroll-mt-36">
+                      <button
+                        type="button"
+                        className="flex w-full items-start gap-3 p-4 text-left text-secondary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary sm:items-center sm:p-5 dark:text-white"
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        onClick={() => toggleChapter(item.id)}
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xl">{item.title}</span>
+                          <span className="mt-1 block text-sm font-medium sm:text-base">{item.subtitle}</span>
+                        </span>
+                        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold sm:text-sm">
+                          {item.courses.length} {item.courses.length === 1 ? 'Modul' : 'Module'}
+                        </span>
+                        <ChevronDown aria-hidden="true" className={'mt-1 size-5 shrink-0 text-primary transition-transform sm:mt-0 ' + (isExpanded ? 'rotate-180' : '')} />
+                      </button>
+                    </h3>
+                    <p className="px-4 pt-1 pb-4 text-sm text-slate-600 sm:px-5 sm:text-base dark:text-slate-300">{item.description}</p>
+                    <div id={panelId} hidden={!isExpanded} className="border-t border-border bg-light p-3 sm:p-4">
+                      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+                        {item.courses.map((course) => <CourseCard key={course.id} course={course} onDetails={showDetails} />)}
+                      </div>
                     </div>
                   </section>
                 );
@@ -412,7 +486,7 @@ export default function Akademie() {
 
       <AcademyInstagram />
 
-      <section id="akademie-cta" aria-labelledby="academy-cta-title" className="cta-footer-gradient scroll-mt-24 py-16 text-center text-white md:py-20">
+      <section id="akademie-cta" aria-labelledby="academy-cta-title" className="cta-footer-gradient scroll-mt-36 py-16 text-center text-white md:py-20">
         <div className="container-custom max-w-3xl">
           <div className="mb-6 flex justify-center">
             <Logo className="h-12 w-auto" variant="white" />

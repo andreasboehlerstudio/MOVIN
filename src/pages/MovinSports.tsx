@@ -4,18 +4,18 @@ import { Activity, ArrowRight, CheckCircle2, ChevronDown, ClipboardCheck, Dumbbe
 import SEO from '../components/seo/SEO';
 
 const tests = [
-  { title: 'Movin Check', goal: 'Return to Walk und Work', description: 'Du willst nach einer Operation oder Verletzung wieder sicher gehen, Treppen steigen oder arbeiten. Wir messen Kraft beider Seiten, Beweglichkeit, Gleichgewicht und die Alltagsbewegung, auf die es dir ankommt.', duration: '30 Minuten', location: 'Lorettoberg, Mooswald', price: 60, icon: Footprints },
-  { title: 'Verlaufstest', goal: 'Return to Run', description: 'Du bist mitten in der Reha und willst wissen: Darf ich wieder laufen und springen? Wir messen Kraft beider Seiten, Beweglichkeit, Gleichgewicht und deine Beinachse im Video.', duration: '45 Minuten', location: 'Lorettoberg, Mooswald', price: 90, icon: Activity },
-  { title: 'Return to Sport Test', goal: 'Return to Sport', description: 'Du willst wieder voll ins Training einsteigen und wissen, ob dein Körper bereit ist. Wir messen Kraft, Sprungtests, Sprungkraft auf Messplatten und wie sicher du dich fühlst.', duration: '90 Minuten', location: 'Lorettoberg, Mooswald', price: 200, icon: Dumbbell },
-  { title: 'Return to Competition Test', goal: 'Return to Competition', description: 'Du spielst im Verein oder im Wettkampf und willst wissen, ob du unter Druck bereit bist. Wir messen Sprünge unter Ermüdung, Sprint und Reaktion auf dem Skillcourt, auch mit Ablenkung wie im Spiel.', duration: '90 Minuten', location: 'Mooswald', price: 250, icon: Target },
+  { id: 'test-movin-check', title: 'Movin Check', goal: 'Return to Walk und Work', description: 'Du willst nach einer Operation oder Verletzung wieder sicher gehen, Treppen steigen oder arbeiten. Wir messen Kraft beider Seiten, Beweglichkeit, Gleichgewicht und die Alltagsbewegung, auf die es dir ankommt.', duration: '30 Minuten', location: 'Lorettoberg, Mooswald', price: 60, icon: Footprints },
+  { id: 'test-verlauf', title: 'Verlaufstest', goal: 'Return to Run', description: 'Du bist mitten in der Reha und willst wissen: Darf ich wieder laufen und springen? Wir messen Kraft beider Seiten, Beweglichkeit, Gleichgewicht und deine Beinachse im Video.', duration: '45 Minuten', location: 'Lorettoberg, Mooswald', price: 90, icon: Activity },
+  { id: 'test-return-to-sport', title: 'Return to Sport Test', goal: 'Return to Sport', description: 'Du willst wieder voll ins Training einsteigen und wissen, ob dein Körper bereit ist. Wir messen Kraft, Sprungtests, Sprungkraft auf Messplatten und wie sicher du dich fühlst.', duration: '90 Minuten', location: 'Lorettoberg, Mooswald', price: 200, icon: Dumbbell },
+  { id: 'test-return-to-competition', title: 'Return to Competition Test', goal: 'Return to Competition', description: 'Du spielst im Verein oder im Wettkampf und willst wissen, ob du unter Druck bereit bist. Wir messen Sprünge unter Ermüdung, Sprint und Reaktion auf dem Skillcourt, auch mit Ablenkung wie im Spiel.', duration: '90 Minuten', location: 'Mooswald', price: 250, icon: Target },
 ];
 
 const stages = [
-  ['Return to Walk', 'sicher gehen und Treppen steigen', 'Movin Check'],
-  ['Return to Work', 'belastbar im Beruf', 'Movin Check'],
-  ['Return to Run', 'wieder laufen und springen', 'Verlaufstest'],
-  ['Return to Sport', 'volles Training im Verein', 'RTS Test'],
-  ['Return to Competition', 'bereit für den Wettkampf', 'RTC Test'],
+  ['Return to Walk', 'sicher gehen und Treppen steigen', 'Movin Check', 'test-movin-check'],
+  ['Return to Work', 'belastbar im Beruf', 'Movin Check', 'test-movin-check'],
+  ['Return to Run', 'wieder laufen und springen', 'Verlaufstest', 'test-verlauf'],
+  ['Return to Sport', 'volles Training im Verein', 'RTS Test', 'test-return-to-sport'],
+  ['Return to Competition', 'bereit für den Wettkampf', 'RTC Test', 'test-return-to-competition'],
 ];
 
 const audiences = [
@@ -81,26 +81,26 @@ export default function MovinSports() {
     <>
       <SEO title="Movin Sports | MOVIN Physiotherapie Freiburg" description="MOVIN Sports begleitet dich mit vier physiotherapeutischen Tests zurück in Alltag, Beruf und Sport. Tests und Preise am Lorettoberg und Mooswald." canonical={window.location.origin + '/training/movin-sports/'} appendSiteName={false} noindex />
       <section id="top" className="relative overflow-hidden cta-footer-gradient text-white">
-        <div className="container-custom relative grid items-center gap-8 py-12 md:py-18 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="container-custom relative grid items-center gap-6 py-8 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 xl:py-12">
           <div className="min-w-0">
-            <Link to="/training/" className="mb-6 inline-flex min-h-9 items-center gap-2 text-sm text-white/80 hover:text-white">Training <span aria-hidden="true">/</span> MOVIN Sports</Link>
-            <img src="/images/sports/movin-sports-logo-negativ.webp" width="720" height="257" alt="MOVIN Sports" className="mb-7 h-auto w-44 sm:w-56" fetchPriority="high" />
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-primary-light">Movin Sports in Freiburg</p>
-            <h1 className="text-[clamp(2.15rem,4.7vw,4.6rem)] leading-[1.07] text-white">Return to Sport<br /><span className="text-gradient-teal-mint">mit Messwerten</span><br />statt Bauchgefühl.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">Nach einer Operation, einer Verletzung oder vor dem nächsten Schritt: Wir messen Kraft, Sprungkraft, Gleichgewicht und Beweglichkeit mit geprüften Messgeräten. Du bekommst einen verständlichen Bericht mit Ampel und weißt, welcher Schritt jetzt für dich passt.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#tests" className="btn-primary gap-2">Tests und Preise <ArrowRight className="size-4" aria-hidden="true" /></a>
-              <a href="#teams" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Für Teams und Vereine</a>
+            <Link to="/training/" className="mb-2 inline-flex min-h-9 items-center gap-2 text-sm text-white/80 hover:text-white sm:mb-3">Training <span aria-hidden="true">/</span> MOVIN Sports</Link>
+            <img src="/images/sports/movin-sports-logo-negativ.webp" width="720" height="257" alt="MOVIN Sports" className="mb-3 h-auto w-36 sm:mb-4 sm:w-44" fetchPriority="high" />
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary-light sm:text-sm">Movin Sports in Freiburg</p>
+            <h1 className="text-[clamp(1.95rem,3.8vw,3.65rem)] leading-[1.07] text-white">Return to Sport<br /><span className="text-gradient-teal-mint">mit Messwerten</span><br />statt Bauchgefühl.</h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 xl:text-lg">Nach einer Operation, einer Verletzung oder vor dem nächsten Schritt: Wir messen Kraft, Sprungkraft, Gleichgewicht und Beweglichkeit mit geprüften Messgeräten. Du bekommst einen verständlichen Bericht mit Ampel und weißt, welcher Schritt jetzt für dich passt.</p>
+            <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
+              <a href="#tests" className="btn-primary min-h-11 gap-2 px-5 py-3">Tests und Preise <ArrowRight className="size-4" aria-hidden="true" /></a>
+              <a href="#teams" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/40 px-5 py-2.5 font-semibold text-white hover:bg-white/10">Für Teams und Vereine</a>
             </div>
           </div>
-          <div className="min-w-0 rounded-3xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-sm sm:p-6">
-            <h2 className="mb-4 text-xl font-bold text-white sm:text-2xl">Dein Weg zurück in fünf Stufen</h2>
-            <ol className="space-y-2.5">
-              {stages.map(([title, detail, test], index) => (
-                <li key={title} className="flex items-start gap-3 rounded-xl bg-white/[0.09] p-3 sm:items-center sm:p-4">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-teal-mint text-sm font-bold text-[#0a0f4d]">{index + 1}</span>
-                  <div className="min-w-0 flex-1"><strong className="block text-white">{title}</strong><span className="block text-sm leading-snug text-white/75">{detail}</span><a href="#tests" className="mt-1 inline-block text-xs font-semibold text-primary-light underline sm:hidden">{test}</a></div>
-                  <a href="#tests" className="hidden shrink-0 text-xs font-semibold text-primary-light underline sm:inline">{test}</a>
+          <div className="min-w-0 rounded-3xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-sm sm:p-5">
+            <h2 className="mb-3 text-xl font-bold text-white sm:text-2xl">Dein Weg zurück in fünf Stufen</h2>
+            <ol className="space-y-2">
+              {stages.map(([title, detail, test, target], index) => (
+                <li key={title} className="flex items-start gap-3 rounded-xl bg-white/[0.09] p-2.5 sm:items-center sm:p-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-teal-mint text-sm font-bold text-[#0a0f4d]">{index + 1}</span>
+                  <div className="min-w-0 flex-1"><strong className="block text-white">{title}</strong><span className="block text-sm leading-snug text-white/75">{detail}</span><a href={'#' + target} className="mt-1 inline-block min-h-6 text-xs font-semibold text-white underline sm:hidden">{test}</a></div>
+                  <a href={'#' + target} className="hidden min-h-6 shrink-0 items-center text-xs font-semibold text-white underline sm:inline-flex">{test}</a>
                 </li>
               ))}
             </ol>
@@ -153,17 +153,24 @@ export default function MovinSports() {
               <h2>Vier Tests, <span className="text-gradient-teal-mint">eine klare Frage</span></h2>
               <p className="mt-3">Jeder Test beantwortet genau eine Frage: Bin ich bereit für den nächsten Schritt? Test, Auswertung und dein Bericht sind im Preis enthalten.</p>
             </div>
-            <a href="#kontakt" className="btn-outline gap-2 px-5 py-2.5">Termin anfragen <ArrowRight className="size-4" aria-hidden="true" /></a>
+            <a href="#kontakt" className="btn-primary gap-2 px-5 py-2.5">Termin anfragen <ArrowRight className="size-4" aria-hidden="true" /></a>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {tests.map(({ title, goal, description, duration, location, price, icon: Icon }) => (
-              <article key={title} className="card-base flex flex-col p-5 sm:p-6">
-                <Icon aria-hidden="true" className="mb-4 size-8 text-primary dark:text-primary-light" />
-                <p className="mb-2 text-xs font-bold uppercase tracking-wide text-secondary dark:text-primary-light">{goal}</p>
-                <h3 className="text-xl leading-tight">{title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed">{description}</p>
-                <dl className="mt-5 space-y-3 border-t border-border pt-4 text-sm"><div><dt className="font-semibold">Dauer</dt><dd>{duration}</dd></div><div><dt className="font-semibold">Wo</dt><dd>{location}</dd></div></dl>
-                <div className="mt-5"><strong className="text-3xl font-bold text-secondary dark:text-white">{price} €</strong></div>
+            {tests.map(({ id, title, goal, description, duration, location, price, icon: Icon }) => (
+              <article id={id} key={id} className="card-base flex min-w-0 scroll-mt-24 flex-col p-5 sm:p-6">
+                <div className="flex min-h-7 items-center gap-2">
+                  <Icon aria-hidden="true" className="size-7 shrink-0 text-primary dark:text-primary-light" />
+                  <p className="text-xs font-bold uppercase tracking-wide text-secondary dark:text-primary-light">{goal}</p>
+                </div>
+                <h3 className="mt-2 text-xl leading-tight sm:min-h-[2.5em]">{title}</h3>
+                <div className="mt-4 rounded-2xl bg-primary/10 p-3 sm:p-4">
+                  <strong className="font-heading text-4xl font-bold leading-tight text-secondary dark:text-white">{price} €</strong>
+                  <dl className="mt-3 space-y-2 border-t border-primary/20 pt-3 text-sm">
+                    <div className="flex items-baseline justify-between gap-2"><dt className="shrink-0 font-semibold">Dauer</dt><dd className="min-w-0 text-right">{duration}</dd></div>
+                    <div className="flex items-baseline justify-between gap-2"><dt className="shrink-0 font-semibold">Wo</dt><dd className="min-w-0 text-right">{location}</dd></div>
+                  </dl>
+                </div>
+                <p className="mt-4 flex-1 text-sm leading-relaxed">{description}</p>
               </article>
             ))}
           </div>
@@ -176,17 +183,13 @@ export default function MovinSports() {
       </section>
 
       <section id="messung" className="section-padding scroll-mt-24 bg-secondary text-white">
-        <div className="container-custom grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div>
+        <div className="container-custom grid gap-6 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-6">
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
             <p className="mb-2 text-sm font-bold uppercase tracking-widest text-primary-light">Was wir messen</p>
             <h2 className="text-white">Messwerte <span className="text-gradient-teal-mint">statt Bauchgefühl</span></h2>
             <p className="mt-3 text-white/85">Wir vergleichen immer beide Seiten. So siehst du, wie viel deine betroffene Seite im Vergleich zur gesunden schon kann.</p>
-            <dl className="mt-6 grid gap-4 sm:grid-cols-2">
-              {measurements.map(([title, text]) => <div key={title} className="rounded-2xl border border-white/15 bg-white/[0.08] p-4"><dt className="font-bold text-primary-light">{title}</dt><dd className="mt-1 text-sm text-white/85">{text}</dd></div>)}
-            </dl>
-            <p className="mt-5 text-sm leading-relaxed text-white/80"><strong>Warum das wichtig ist:</strong> Wer nach einer Kreuzband-OP klare Rückkehrkriterien erfüllt, verletzt sich deutlich seltener erneut am Knie (<a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/27162233/" target="_blank" rel="noopener noreferrer">Grindem et al. 2016, British Journal of Sports Medicine</a>).</p>
           </div>
-          <figure className="min-w-0 rounded-3xl bg-white p-5 text-[#0a0f4d] shadow-xl sm:p-7">
+          <figure className="min-w-0 rounded-3xl bg-white p-5 text-[#0a0f4d] shadow-xl sm:p-7 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4"><div><h3 className="text-xl text-[#0a0f4d]">Dein Bericht</h3><p className="mt-1 text-sm text-slate-600">Return to Sport Test · Knie rechts · Test-ID MS-0000-3</p></div><span className="rounded-full border border-amber-200 bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800">Gelb</span></div>
             <dl className="mt-5 space-y-5">
               {report.map(([label, value]) => <div key={label}><div className="mb-1 flex items-baseline justify-between gap-2 text-sm"><dt className="font-medium">{label}</dt><dd className="font-bold">{value} %</dd></div><div className="relative h-2.5 rounded-full bg-slate-100" aria-hidden="true"><div className={'h-full rounded-full ' + (value < 90 ? 'bg-amber-400' : 'bg-primary')} style={{ width: value + '%' }} /><div className="absolute -top-1 bottom-[-4px] left-[90%] border-l-2 border-[#0a0f4d]" /></div></div>)}
@@ -194,6 +197,12 @@ export default function MovinSports() {
             <div className="mt-6 rounded-xl bg-primary/10 p-4"><strong>Deine drei Schwerpunkte:</strong><p className="mt-1 text-sm text-[#0a0f4d]">Kraft Oberschenkel hinten, Landung nach einbeinigem Sprung, Sprint mit Richtungswechsel. Nächster Test in 3 Wochen.</p></div>
             <figcaption className="mt-4 text-xs leading-relaxed text-slate-600">Beispielbericht mit erfundenen Werten. Prozent = betroffene Seite im Verhältnis zur gesunden, Strich = Ziel 90 %.</figcaption>
           </figure>
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {measurements.map(([title, text]) => <div key={title} className="rounded-2xl border border-white/15 bg-white/[0.08] p-4"><dt className="font-bold text-primary-light">{title}</dt><dd className="mt-1 text-sm text-white/85">{text}</dd></div>)}
+            </dl>
+            <p className="mt-5 text-sm leading-relaxed text-white/80"><strong>Warum das wichtig ist:</strong> Wer nach einer Kreuzband-OP klare Rückkehrkriterien erfüllt, verletzt sich deutlich seltener erneut am Knie (<a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/27162233/" target="_blank" rel="noopener noreferrer">Grindem et al. 2016, British Journal of Sports Medicine</a>).</p>
+          </div>
         </div>
       </section>
 

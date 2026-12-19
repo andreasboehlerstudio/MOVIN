@@ -116,12 +116,25 @@ const faqs = [
 
 export function AcademyPractice() {
   return (
-    <section id="praxis" aria-labelledby="academy-practice-heading" className="scroll-mt-32 section-padding bg-white dark:bg-[#070913]">
+    <section id="praxis" aria-labelledby="academy-practice-heading" className="scroll-mt-36 section-padding bg-white dark:bg-[#070913]">
       <div className="container-custom">
-        <h2 id="academy-practice-heading" className="max-w-3xl">Was du am Montag anders machst</h2>
-        <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-300">
-          Ob du wenig Zeit pro Rezept hast, Patient:innen immer wieder mit denselben Beschwerden kommen oder du schwer einschätzen kannst, was sich verändert hat: Jedes Modul endet mit einem konkreten Schritt für deine nächste Behandlung.
-        </p>
+        <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div className="min-w-0">
+            <h2 id="academy-practice-heading" className="max-w-3xl">Was du am Montag anders machst</h2>
+            <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-300">
+              Ob du wenig Zeit pro Rezept hast, Patient:innen immer wieder mit denselben Beschwerden kommen oder du schwer einschätzen kannst, was sich verändert hat: Jedes Modul endet mit einem konkreten Schritt für deine nächste Behandlung.
+            </p>
+          </div>
+          <section id="film" aria-labelledby="academy-film-heading" className="card-base min-w-0 scroll-mt-36 p-4 sm:p-5">
+            <h3 id="academy-film-heading" className="mb-4 text-xl sm:text-2xl">Die MOVIN Akademie im Video</h3>
+            <div className="overflow-hidden rounded-2xl bg-[#0a0f4d]">
+              <video controls playsInline preload="none" poster="/images/akademie/film-poster.webp" aria-label="MOVIN Akademie – Vorstellung 2027/2028" className="block aspect-video w-full">
+                <source src="/videos/akademie/movin-akademie-2027-2028.mp4" type="video/mp4" />
+                Dein Browser unterstützt dieses Video nicht. <a href="/videos/akademie/movin-akademie-2027-2028.mp4">Video öffnen</a>.
+              </video>
+            </div>
+          </section>
+        </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {examples.map(({ label, title, text }) => (
@@ -144,7 +157,7 @@ export function AcademyPractice() {
           ))}
         </div>
 
-        <details id="ablauf" className="group mt-8 scroll-mt-32 rounded-2xl border border-border bg-light px-5 dark:border-slate-800 dark:bg-[#0d122b]">
+        <details id="ablauf" className="group mt-8 scroll-mt-36 rounded-2xl border border-border bg-light px-5 dark:border-slate-800 dark:bg-[#0d122b]">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-secondary marker:hidden dark:text-white [&::-webkit-details-marker]:hidden">
             <span className="flex items-center gap-3"><Clock aria-hidden="true" className="size-5 shrink-0 text-primary" /> So läuft dein Kurs ab</span>
             <ChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180" />
@@ -181,7 +194,7 @@ export function AcademyPractice() {
 
 function AcademyPrices({ onInhouse }: { onInhouse: () => void }) {
   return (
-    <section id="preise" aria-labelledby="academy-prices-heading" className="scroll-mt-32 section-padding bg-light">
+    <section id="preise" aria-labelledby="academy-prices-heading" className="scroll-mt-36 section-padding bg-light">
       <div className="container-custom">
         <h2 id="academy-prices-heading">Preise und Teilnahme</h2>
         <p className="mt-4 max-w-3xl">Wähle ein einzelnes Modul oder kombiniere drei Tagesmodule. Die Verpflegung ist im Kursentwurf jeweils enthalten.</p>
@@ -208,7 +221,7 @@ function AcademyPrices({ onInhouse }: { onInhouse: () => void }) {
           Preisentwurf vom 12.11.2026. Der Frühbucherpreis gilt laut Entwurf bis drei Monate vor Kursbeginn, der ermäßigte Tarif gegen Nachweis. Die Umsatzsteuer und die Teilnahmebedingungen, einschließlich der vorgesehenen Stornofrist von sechs Wochen, sind noch offen.
         </p>
 
-        <article id="inhouse" aria-labelledby="academy-inhouse-heading" className="mt-10 grid scroll-mt-32 gap-8 rounded-3xl border border-primary/20 bg-light p-6 sm:p-8 lg:grid-cols-2 lg:gap-12">
+        <article id="inhouse" aria-labelledby="academy-inhouse-heading" className="mt-10 grid scroll-mt-36 gap-8 rounded-3xl border border-primary/20 bg-light p-6 sm:p-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <h3 id="academy-inhouse-heading">Inhouse für Praxen und Kliniken</h3>
             <p className="mt-3">Ihr arbeitet in euren Räumen an euren Fällen und entwickelt gemeinsame Standards, die alle im Team anwenden können.</p>
@@ -234,7 +247,7 @@ function AcademyPrices({ onInhouse }: { onInhouse: () => void }) {
 
 function AcademyApproach() {
   return (
-    <section id="ansatz" aria-labelledby="academy-approach-heading" className="scroll-mt-32 section-padding bg-white dark:bg-[#070913]">
+    <section id="ansatz" aria-labelledby="academy-approach-heading" className="scroll-mt-36 section-padding bg-white dark:bg-[#070913]">
       <div className="container-custom">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
@@ -287,7 +300,7 @@ function AcademyApproach() {
             </div>
           </details>
 
-          <details id="wirkung" className="group card-base scroll-mt-32 px-5">
+          <details id="wirkung" className="group card-base scroll-mt-36 px-5">
             <summary className="flex cursor-pointer list-none justify-between gap-3 py-4 font-bold text-secondary marker:hidden dark:text-white [&::-webkit-details-marker]:hidden">
               Wie MOVIN Veränderungen dokumentiert
               <ChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180" />
@@ -335,10 +348,10 @@ function AcademyApproach() {
 
 function AcademyParticipation() {
   return (
-    <section id="freiburg" aria-labelledby="academy-venue-heading" className="scroll-mt-32 section-padding bg-light">
+    <section id="freiburg" aria-labelledby="academy-venue-heading" className="scroll-mt-36 section-padding bg-light">
       <div className="container-custom">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <div id="fortbildungspunkte" className="scroll-mt-32">
+          <div id="fortbildungspunkte" className="scroll-mt-36">
             <h2>Fortbildungspunkte</h2>
             <p className="mt-4">Geplant sind 8 Punkte pro Tagesmodul und 15 pro Zweitagesmodul, vorbehaltlich der Anerkennung. Das Magazin sieht insgesamt 274 Punkte vor. Für 266 Punkte gilt die bisherige Planung, weitere 8 Punkte für Modul 5.3 Process Physio sind in Prüfung.</p>
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Ein Fortbildungspunkt entspricht 45 Minuten Unterricht. Eine Teilnahmebescheinigung mit den Nachweisangaben ist vorgesehen.</p>
@@ -366,7 +379,7 @@ function AcademyParticipation() {
 
 function AcademyFaq() {
   return (
-    <section id="faq" aria-labelledby="academy-faq-heading" className="scroll-mt-32 section-padding bg-white dark:bg-[#070913]">
+    <section id="faq" aria-labelledby="academy-faq-heading" className="scroll-mt-36 section-padding bg-white dark:bg-[#070913]">
       <div className="container-custom grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12">
         <div>
           <h2 id="academy-faq-heading">Häufige Fragen</h2>
@@ -381,7 +394,7 @@ function AcademyFaq() {
             ))}
           </div>
         </div>
-        <aside id="akademie-kontakt" className="card-base scroll-mt-32 p-6 sm:p-8">
+        <aside id="akademie-kontakt" className="card-base scroll-mt-36 p-6 sm:p-8">
           <h3 className="text-2xl md:text-2xl">Kontakt zur Akademie</h3>
           <p className="mt-3 text-base">Für Fragen zum Programm, zu Inhouse-Schulungen und zur Teilnahme.</p>
           <ul className="mt-5 space-y-3 text-sm">
@@ -398,9 +411,9 @@ export function AcademyInformation({ onInhouse }: { onInhouse: () => void }) {
   return (
     <>
       <AcademyPrices onInhouse={onInhouse} />
+      <AcademyBooklet />
       <AcademyApproach />
       <AcademyParticipation />
-      <AcademyBooklet />
       <AcademyFaq />
     </>
   );

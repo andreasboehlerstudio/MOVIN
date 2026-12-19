@@ -103,7 +103,7 @@ export default function AcademyInstagram() {
   const validFeed = feedUrl && /^https:\/\/feeds\.behold\.so\/[A-Za-z0-9_-]+\/?$/.test(feedUrl);
 
   return (
-    <section id="instagram" aria-labelledby="academy-instagram-title" className="scroll-mt-32 border-t border-border bg-light py-14 md:py-18">
+    <section id="instagram" aria-labelledby="academy-instagram-title" className="scroll-mt-36 border-t border-border bg-light py-14 md:py-18">
       <div className="container-custom">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <h2 id="academy-instagram-title">

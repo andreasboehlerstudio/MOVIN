@@ -94,7 +94,7 @@ export default function AcademyBooklet() {
     <section
       id="heft"
       aria-labelledby="academy-booklet-title"
-      className="scroll-mt-24 border-y border-border bg-light py-12 md:py-18"
+      className="scroll-mt-36 border-y border-border bg-light py-12 md:py-18"
       onKeyDown={handleReaderKeys}
     >
       <div className="container-custom">
