@@ -126,7 +126,7 @@ export function AcademyPractice() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {examples.map(({ label, title, text }) => (
             <article key={label} className="card-base p-6">
-              <p className="mb-2 text-sm font-bold text-[#007a80] dark:text-primary-light">{label}</p>
+              <p className="mb-2 text-sm font-bold text-secondary dark:text-white">{label}</p>
               <h3 className="text-xl md:text-xl">{title}</h3>
               <p className="mt-3 text-base">{text}</p>
             </article>
@@ -136,8 +136,8 @@ export function AcademyPractice() {
         <h3 className="mt-12 md:mt-16">Für wen die Akademie gedacht ist</h3>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {audiences.map(({ icon: Icon, title, text }) => (
-            <article key={title} className="rounded-2xl bg-mint p-5 dark:bg-primary/10">
-              <Icon aria-hidden="true" className="mb-4 size-6 text-[#007a80] dark:text-primary-light" />
+            <article key={title} className="rounded-2xl bg-light border border-border p-5">
+              <Icon aria-hidden="true" className="mb-4 size-6 text-primary" />
               <h4 className="text-lg">{title}</h4>
               <p className="mt-2 text-sm leading-relaxed">{text}</p>
             </article>
@@ -146,7 +146,7 @@ export function AcademyPractice() {
 
         <details id="ablauf" className="group mt-8 scroll-mt-32 rounded-2xl border border-border bg-light px-5 dark:border-slate-800 dark:bg-[#0d122b]">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-secondary marker:hidden dark:text-white [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center gap-3"><Clock aria-hidden="true" className="size-5 shrink-0 text-[#007a80] dark:text-primary-light" /> So läuft dein Kurs ab</span>
+            <span className="flex items-center gap-3"><Clock aria-hidden="true" className="size-5 shrink-0 text-primary" /> So läuft dein Kurs ab</span>
             <ChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180" />
           </summary>
           <div className="grid gap-6 border-t border-border pt-5 pb-6 sm:grid-cols-2">
@@ -166,7 +166,7 @@ export function AcademyPractice() {
               <ol className="space-y-2 text-sm">
                 {exampleSchedule.map(([time, activity]) => (
                   <li key={time} className="flex items-baseline gap-3">
-                    <time className="shrink-0 font-semibold tabular-nums text-[#007a80] dark:text-primary-light">{time}</time>
+                    <time className="shrink-0 font-semibold tabular-nums text-secondary dark:text-white">{time}</time>
                     <span>{activity}</span>
                   </li>
                 ))}
@@ -188,7 +188,7 @@ function AcademyPrices({ onInhouse }: { onInhouse: () => void }) {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {prices.map(({ title, subtitle, standard, options, description }) => (
             <article key={title} className="card-base p-6 lg:p-8">
-              <p className="mb-2 text-sm font-bold text-[#007a80] dark:text-primary-light">{subtitle}</p>
+              <p className="mb-2 text-sm font-bold text-secondary dark:text-white">{subtitle}</p>
               <h3 className="text-2xl md:text-2xl">{title}</h3>
               <p className="my-4 font-heading text-4xl font-bold text-secondary dark:text-white">
                 {standard}{options && <span className="ml-2 font-sans text-sm font-normal text-slate-600 dark:text-slate-300">regulär</span>}
@@ -208,7 +208,7 @@ function AcademyPrices({ onInhouse }: { onInhouse: () => void }) {
           Preisentwurf vom 12.11.2026. Der Frühbucherpreis gilt laut Entwurf bis drei Monate vor Kursbeginn, der ermäßigte Tarif gegen Nachweis. Die Umsatzsteuer und die Teilnahmebedingungen, einschließlich der vorgesehenen Stornofrist von sechs Wochen, sind noch offen.
         </p>
 
-        <article id="inhouse" aria-labelledby="academy-inhouse-heading" className="mt-10 grid scroll-mt-32 gap-8 rounded-3xl bg-mint p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 dark:bg-primary/10">
+        <article id="inhouse" aria-labelledby="academy-inhouse-heading" className="mt-10 grid scroll-mt-32 gap-8 rounded-3xl border border-primary/20 bg-light p-6 sm:p-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <h3 id="academy-inhouse-heading">Inhouse für Praxen und Kliniken</h3>
             <p className="mt-3">Ihr arbeitet in euren Räumen an euren Fällen und entwickelt gemeinsame Standards, die alle im Team anwenden können.</p>
@@ -275,9 +275,9 @@ function AcademyApproach() {
               <h4 className="mt-6 mb-3 text-lg">Befunde verständlich besprechen</h4>
               <ul className="grid gap-3 sm:grid-cols-3">
                 {reframings.map(([phrase, alternative]) => (
-                  <li key={phrase} className="rounded-2xl bg-mint p-4 text-sm">
+                  <li key={phrase} className="rounded-2xl bg-primary/10 p-4 text-sm">
                     <span className="block">„{phrase}“</span>
-                    <span className="my-1 block font-semibold text-[#007a80] dark:text-primary-light">Mögliche Alternative</span>
+                    <span className="my-1 block font-semibold text-secondary dark:text-white">Mögliche Alternative</span>
                     <span className="block">„{alternative}“</span>
                   </li>
                 ))}
@@ -318,7 +318,7 @@ function AcademyApproach() {
                   ['8 von 10', 'können ihren Beruf ausüben (vorher 6 von 10)'],
                   ['2 von 3', 'erreichen ihr persönliches Therapieziel'],
                 ].map(([value, label]) => (
-                  <div key={value} className="flex flex-col-reverse rounded-2xl bg-mint p-4 dark:bg-primary/10">
+                  <div key={value} className="flex flex-col-reverse rounded-2xl bg-light border border-border p-4">
                     <dt className="mt-1 text-sm">{label}</dt>
                     <dd className="font-heading text-xl font-bold text-secondary dark:text-white">{value}</dd>
                   </div>
@@ -344,7 +344,7 @@ function AcademyParticipation() {
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Ein Fortbildungspunkt entspricht 45 Minuten Unterricht. Eine Teilnahmebescheinigung mit den Nachweisangaben ist vorgesehen.</p>
           </div>
           <div>
-            <h2 id="academy-venue-heading" className="flex items-center gap-3"><MapPin aria-hidden="true" className="size-7 shrink-0 text-[#007a80] dark:text-primary-light" /> Lernen in Freiburg</h2>
+            <h2 id="academy-venue-heading" className="flex items-center gap-3"><MapPin aria-hidden="true" className="size-7 shrink-0 text-primary" /> Lernen in Freiburg</h2>
             <p className="mt-4">Die Kurse sind in Freiburg im Breisgau geplant. Die genaue Adresse folgt. Wenn du länger bleiben möchtest, lassen sich die Kurstage gut mit einem Wochenende in Freiburg verbinden.</p>
           </div>
         </div>
@@ -352,7 +352,7 @@ function AcademyParticipation() {
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {travel.map(({ icon: Icon, title, text }) => (
             <article key={title} className="card-base p-5">
-              <Icon aria-hidden="true" className="mb-3 size-5 text-[#007a80] dark:text-primary-light" />
+              <Icon aria-hidden="true" className="mb-3 size-5 text-primary" />
               <h3 className="text-lg md:text-lg">{title}</h3>
               <p className="mt-1 text-sm leading-relaxed">{text}</p>
             </article>
@@ -385,8 +385,8 @@ function AcademyFaq() {
           <h3 className="text-2xl md:text-2xl">Kontakt zur Akademie</h3>
           <p className="mt-3 text-base">Für Fragen zum Programm, zu Inhouse-Schulungen und zur Teilnahme.</p>
           <ul className="mt-5 space-y-3 text-sm">
-            <li className="flex items-start gap-3"><Mail aria-hidden="true" className="size-5 shrink-0 text-[#007a80] dark:text-primary-light" /><span className="break-all">akademie@movin-freiburg.de</span></li>
-            <li className="flex items-start gap-3"><Instagram aria-hidden="true" className="size-5 shrink-0 text-[#007a80] dark:text-primary-light" /><span>@movin.akademie</span></li>
+            <li className="flex items-start gap-3"><Mail aria-hidden="true" className="size-5 shrink-0 text-primary" /><span className="break-all">akademie@movin-freiburg.de</span></li>
+            <li className="flex items-start gap-3"><Instagram aria-hidden="true" className="size-5 shrink-0 text-primary" /><span>@movin.akademie</span></li>
           </ul>
         </aside>
       </div>

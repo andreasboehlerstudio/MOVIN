@@ -94,7 +94,7 @@ export default function AcademyBooklet() {
     <section
       id="heft"
       aria-labelledby="academy-booklet-title"
-      className="scroll-mt-24 bg-mint/65 py-12 md:py-18"
+      className="scroll-mt-24 border-y border-border bg-light py-12 md:py-18"
       onKeyDown={handleReaderKeys}
     >
       <div className="container-custom">
@@ -133,7 +133,7 @@ export default function AcademyBooklet() {
                 aria-label="Zurückblättern"
                 disabled={firstVisible === 1}
                 onClick={() => turnPage(-1)}
-                className="grid size-11 shrink-0 place-items-center rounded-full border border-border text-secondary hover:bg-mint disabled:pointer-events-none disabled:opacity-40 dark:text-white"
+                className="grid size-11 shrink-0 place-items-center rounded-full border border-border text-secondary hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-40 dark:text-white"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
@@ -145,7 +145,7 @@ export default function AcademyBooklet() {
                 aria-label="Weiterblättern"
                 disabled={lastVisible === lastPage}
                 onClick={() => turnPage(1)}
-                className="grid size-11 shrink-0 place-items-center rounded-full border border-border text-secondary hover:bg-mint disabled:pointer-events-none disabled:opacity-40 dark:text-white"
+                className="grid size-11 shrink-0 place-items-center rounded-full border border-border text-secondary hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-40 dark:text-white"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
               </button>
@@ -192,7 +192,7 @@ export default function AcademyBooklet() {
                   <button
                     type="button"
                     aria-current={page === entry.page ? 'page' : undefined}
-                    className="flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-mint aria-[current=page]:bg-mint aria-[current=page]:font-semibold"
+                    className="flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-primary/10 aria-[current=page]:bg-primary/10 aria-[current=page]:font-semibold"
                     onClick={() => setPage(entry.page)}
                   >
                     <span>{entry.title}</span><span className="shrink-0 tabular-nums text-slate-600 dark:text-slate-300">{entry.page}</span>
@@ -217,7 +217,7 @@ export default function AcademyBooklet() {
               <button
                 type="button"
                 aria-label="Vergrößerung schließen"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-light text-secondary hover:bg-mint dark:text-white"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-light text-secondary hover:bg-primary/10 dark:text-white"
                 onClick={() => zoomDialog.current?.close()}
               >
                 <X aria-hidden="true" className="size-5" />

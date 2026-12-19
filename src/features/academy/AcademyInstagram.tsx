@@ -23,7 +23,7 @@ function PostCover({ post }: { post: AcademyInstagramPost }) {
   const [unavailable, setUnavailable] = useState(false);
 
   return (
-    <div className="relative aspect-[4/5] overflow-hidden bg-mint">
+    <div className="relative aspect-[4/5] overflow-hidden bg-light">
       {post.cover && !unavailable ? (
         <img
           src={post.cover}
@@ -35,7 +35,7 @@ function PostCover({ post }: { post: AcademyInstagramPost }) {
           className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
         />
       ) : (
-        <div className="grid h-full place-items-center text-[#08747a] dark:text-primary-light">
+        <div className="grid h-full place-items-center text-primary">
           <Instagram aria-hidden="true" className="size-10" />
         </div>
       )}
@@ -67,7 +67,7 @@ function InstagramCards({ posts }: { posts: AcademyInstagramPost[] }) {
                 <span className="line-clamp-2 wrap-anywhere">{post.title}</span>
                 <span className="sr-only"> auf Instagram ansehen</span>
               </span>
-              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#08747a] dark:text-primary-light" />
+              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-primary" />
             </div>
           </a>
         </li>
@@ -113,7 +113,7 @@ export default function AcademyInstagram() {
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#08747a] hover:underline dark:text-primary-light"
+            className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
           >
             <Instagram aria-hidden="true" className="size-5" />
             @{academyInstagramHandle}
