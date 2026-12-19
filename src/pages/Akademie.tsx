@@ -66,10 +66,10 @@ function AcademyDialog({ title, closeLabel, onClose, children }: {
       ref={dialog}
       onClose={onClose}
       aria-labelledby={titleId}
-      className="m-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-3xl border border-border bg-white p-5 text-slate-700 shadow-2xl [overflow-wrap:anywhere] backdrop:bg-[#0a0f4d]/65 sm:p-8 dark:bg-[#0d122b] dark:text-slate-100"
+      className="m-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-3xl border border-border bg-white p-4 text-slate-700 shadow-2xl [overflow-wrap:anywhere] backdrop:bg-[#0a0f4d]/65 sm:p-8 dark:bg-[#0d122b] dark:text-slate-100"
     >
-      <div className="mb-4 flex items-start justify-between gap-4">
-        <h2 id={titleId} className="min-w-0 hyphens-auto text-2xl">{title}</h2>
+      <div className="mb-4 flex items-start justify-between gap-2 sm:gap-4">
+        <h2 id={titleId} className="min-w-0 hyphens-auto text-xl sm:text-2xl">{title}</h2>
         <button type="button" aria-label={closeLabel} onClick={() => dialog.current?.close()} className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full bg-light text-secondary hover:bg-primary/10 dark:text-white">
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
