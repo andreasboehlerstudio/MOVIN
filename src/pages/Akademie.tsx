@@ -23,12 +23,12 @@ function courseDate(course: Course) {
 
 function CourseCard({ course, onDetails }: { course: Course; onDetails: (course: Course) => void }) {
   return (
-    <article id={'modul-' + course.id.replace('.', '-')} className="card-base flex min-w-0 scroll-mt-36 flex-col p-5 sm:p-6">
+    <article id={'modul-' + course.id.replace('.', '-')} className="card-base flex min-w-0 scroll-mt-36 flex-col p-4 [overflow-wrap:anywhere] sm:p-6">
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
         <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-secondary dark:text-white">Modul {course.id}</span>
         <span className="flex items-center gap-1"><Clock3 className="h-4 w-4" aria-hidden="true" />{course.durationDays === 1 ? '1 Tag' : '2 Tage'}</span>
       </div>
-      <h4 className="mb-3 text-xl font-bold">{course.title}</h4>
+      <h4 className="mb-3 hyphens-auto text-xl font-bold">{course.title}</h4>
       <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-secondary dark:text-white">
         <time dateTime={course.startDate} className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{courseDate(course)}</time>
         <span>{academyCoursePrices[course.durationDays - 1].standard} regulär</span>
@@ -66,10 +66,10 @@ function AcademyDialog({ title, closeLabel, onClose, children }: {
       ref={dialog}
       onClose={onClose}
       aria-labelledby={titleId}
-      className="m-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-3xl border border-border bg-white p-5 text-slate-700 shadow-2xl backdrop:bg-[#0a0f4d]/65 sm:p-8 dark:bg-[#0d122b] dark:text-slate-100"
+      className="m-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-3xl border border-border bg-white p-5 text-slate-700 shadow-2xl [overflow-wrap:anywhere] backdrop:bg-[#0a0f4d]/65 sm:p-8 dark:bg-[#0d122b] dark:text-slate-100"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
-        <h2 id={titleId} className="text-2xl">{title}</h2>
+        <h2 id={titleId} className="min-w-0 hyphens-auto text-2xl">{title}</h2>
         <button type="button" aria-label={closeLabel} onClick={() => dialog.current?.close()} className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full bg-light text-secondary hover:bg-primary/10 dark:text-white">
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -468,7 +468,7 @@ export default function Akademie() {
                         <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-3 text-left hover:bg-primary/10" onClick={() => showDetails(course)}>
                           <span className="min-w-0">
                             <time dateTime={course.startDate} className="block text-xs font-semibold text-secondary dark:text-white">{courseDate(course)} · Modul {course.id}</time>
-                            <span className="block text-sm font-bold text-secondary dark:text-white">{course.title}</span>
+                            <span className="block hyphens-auto text-sm font-bold text-secondary [overflow-wrap:anywhere] dark:text-white">{course.title}</span>
                           </span>
                           <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                         </button>
