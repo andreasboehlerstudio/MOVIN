@@ -19,9 +19,9 @@ const stages = [
 ];
 
 const audiences = [
-  { title: 'Alltag und Beruf', text: 'Nach Knie- oder Hüftprothese, bei Arthrose, nach einem Bruch oder mit Rückenbeschwerden im Job. Du willst wissen, ob es für deinen Alltag und deine Arbeit reicht.', tags: 'Return to Walk · Return to Work', image: '/images/sports/sports-alltag-beruf.webp', alt: 'Patientin beim Aufstehtest mit physiotherapeutischer Begleitung' },
-  { title: 'Nach OP oder Verletzung', text: 'Kreuzband, Meniskus, Sprunggelenk, Oberschenkel, Leiste oder Schulter. Wir begleiten dich mit Zwischentests bis zurück in Training und Wettkampf.', tags: 'Return to Run · Return to Sport · Return to Competition', image: '/images/sports/sports-reha-verletzung.webp', alt: 'Sportler beim Einbein-Stabilitätstest auf einer Messplatte' },
-  { title: 'Teams und Vereine', text: 'Der Team Check zeigt in rund 15 Minuten pro Person, wo Ihr Team steht. Am Mooswald, zum Beispiel vor der Saison oder in der Pause.', tags: 'Team Check · Preis auf Anfrage', image: '/images/sports/sports-teams-vereine.webp', alt: 'Sportgruppe bei einem begleiteten Agilitätstest' },
+  { title: 'Alltag und Beruf', text: 'Nach Knie- oder Hüftprothese, bei Arthrose, nach einem Bruch oder mit Rückenbeschwerden im Job. Du willst wissen, ob es für deinen Alltag und deine Arbeit reicht.', tags: 'Return to Walk · Return to Work', image: '/images/sports/sports-alltag-beruf-mooswald.webp', alt: 'Patientin beim Aufstehtest im Mooswald-Trainingsraum' },
+  { title: 'Nach OP oder Verletzung', text: 'Kreuzband, Meniskus, Sprunggelenk, Oberschenkel, Leiste oder Schulter. Wir begleiten dich mit Zwischentests bis zurück in Training und Wettkampf.', tags: 'Return to Run · Return to Sport · Return to Competition', image: '/images/sports/sports-reha-verletzung-mooswald.webp', alt: 'Sportler beim Einbein-Stabilitätstest auf einer Messplatte am Mooswald' },
+  { title: 'Teams und Vereine', text: 'Der Team Check zeigt in rund 15 Minuten pro Person, wo Ihr Team steht. Am Mooswald, zum Beispiel vor der Saison oder in der Pause.', tags: 'Team Check · Preis auf Anfrage', image: '/images/sports/sports-teams-vereine-mooswald.webp', alt: 'Sportgruppe bei einem begleiteten Agilitätstest auf dem Mooswald-Skillcourt' },
 ];
 
 const measurements = [
@@ -152,7 +152,7 @@ export default function MovinSports() {
               </article>
             ))}
           </div>
-          <p className="mt-3 text-right text-xs text-slate-500 dark:text-slate-400">Symbolbilder (KI-generiert)</p>
+          <p className="mt-3 text-right text-xs text-slate-500 dark:text-slate-400">Symbolbilder auf Basis von Mooswald-Standortfotos (KI-generiert)</p>
         </div>
       </section>
 
