@@ -12,4 +12,5 @@ return [
     'contact_receiver' => 'kontakt@movin-freiburg.de',
     'career_receiver' => 'daniel.klein@movin-freiburg.de',
     'anamnese_receiver' => 'anamnesebogen@movin-freiburg.de',
+    'academy_receiver' => '', // Set only to the confirmed Academy inquiry address.
 ];

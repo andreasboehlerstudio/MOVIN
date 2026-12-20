@@ -8,7 +8,7 @@ type TurnstileOptions = {
   sitekey: string;
   action: string;
   theme: 'light';
-  size: 'flexible';
+  size: 'flexible' | 'compact';
   appearance: 'interaction-only';
   callback: (token: string) => void;
   'expired-callback': () => void;
@@ -53,11 +53,12 @@ function loadTurnstile(): Promise<void> {
 }
 
 type TurnstileWidgetProps = {
-  action: 'contact' | 'career' | 'anamnese';
+  action: 'contact' | 'career' | 'anamnese' | 'academy';
   onTokenChange: (token: string) => void;
+  size?: TurnstileOptions['size'];
 };
 
-export default function TurnstileWidget({ action, onTokenChange }: TurnstileWidgetProps) {
+export default function TurnstileWidget({ action, onTokenChange, size = 'flexible' }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -82,7 +83,7 @@ export default function TurnstileWidget({ action, onTokenChange }: TurnstileWidg
           sitekey: siteKey,
           action,
           theme: 'light',
-          size: 'flexible',
+          size,
           appearance: 'interaction-only',
           callback: (token) => onTokenChange(token),
           'expired-callback': () => onTokenChange(''),
@@ -101,7 +102,7 @@ export default function TurnstileWidget({ action, onTokenChange }: TurnstileWidg
         widgetIdRef.current = null;
       }
     };
-  }, [action, onTokenChange]);
+  }, [action, onTokenChange, size]);
 
   return (
     <div className="min-h-2 w-full" aria-live="polite">

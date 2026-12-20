@@ -4,11 +4,13 @@ import SEO from '../components/seo/SEO';
 import Logo from '../components/common/Logo';
 import { AcademyInformation, AcademyPractice, academyCoursePrices } from '../features/academy/AcademySections';
 import AcademyInstagram from '../features/academy/AcademyInstagram';
+import { academyInquiryEnabled } from '../features/academy/preview';
+import TurnstileWidget from '../components/security/TurnstileWidget';
 import programme from '../features/academy/akademie-data.json';
 
 type Course = (typeof programme.courses)[number];
-type PreviewForm = { kind: 'interest'; course?: Course } | { kind: 'inhouse' };
-type AcademyOverlay = PreviewForm | { kind: 'course'; course: Course };
+type InquiryForm = { kind: 'interest'; course?: Course } | { kind: 'inhouse' };
+type AcademyOverlay = InquiryForm | { kind: 'course'; course: Course };
 type CatalogueView = 'catalogue' | 'calendar';
 
 const heroImage = '/images/akademie/fortbildung-seminar.webp';
@@ -120,14 +122,68 @@ function CourseDetails({ course, onInterest, onClose }: {
   );
 }
 
-function AcademyPreviewForm({ form, onClose }: { form: PreviewForm; onClose: () => void }) {
-  const [submitted, setSubmitted] = useState(false);
+function AcademyInquiryForm({ form, onClose }: { form: InquiryForm; onClose: () => void }) {
   const inhouse = form.kind === 'inhouse';
-  const course = form.kind === 'interest' ? form.course : undefined;
+  const initialCourse = form.kind === 'interest' ? form.course : undefined;
+  const [selectedCourseId, setSelectedCourseId] = useState(initialCourse?.id ?? '');
+  const course = programme.courses.find((item) => item.id === selectedCourseId);
+  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileKey, setTurnstileKey] = useState(0);
+  const formStartedAt = useRef(Date.now());
 
-  function submitDemo(event: FormEvent<HTMLFormElement>) {
+  async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    if (!academyInquiryEnabled) {
+      setSubmitted(true);
+      return;
+    }
+    if (isSubmitting) return;
+    if (!turnstileToken) {
+      setSubmitError('Bitte warte kurz, bis die Sicherheitsprüfung abgeschlossen ist.');
+      return;
+    }
+
+    const values = new FormData(event.currentTarget);
+    setIsSubmitting(true);
+    setSubmitError('');
+    try {
+      const response = await fetch('/api/send-academy.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: form.kind,
+          name: values.get('name'),
+          email: values.get('email'),
+          courseId: course?.id ?? '',
+          courseTitle: course?.title ?? '',
+          courseDate: course ? courseDate(course) : '',
+          message: values.get('message') ?? '',
+          privacyAccepted: values.get('privacyAccepted') === 'on',
+          _website: values.get('_website') ?? '',
+          turnstileToken,
+          _formElapsedMs: Date.now() - formStartedAt.current,
+        }),
+      });
+
+      if (!response.ok) {
+        const messages: Record<number, string> = {
+          403: 'Die Sicherheitsprüfung ist fehlgeschlagen. Bitte versuche es erneut.',
+          409: 'Diese Anfrage wurde bereits übermittelt.',
+          429: 'Es wurden zu viele Anfragen gesendet. Bitte warte einige Minuten.',
+        };
+        throw new Error(messages[response.status] ?? 'Deine Anfrage konnte gerade nicht gesendet werden. Bitte versuche es später erneut.');
+      }
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Deine Anfrage konnte gerade nicht gesendet werden.');
+      setTurnstileToken('');
+      setTurnstileKey((key) => key + 1);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -135,33 +191,72 @@ function AcademyPreviewForm({ form, onClose }: { form: PreviewForm; onClose: () 
       {submitted ? (
         <div className="rounded-2xl bg-primary/10 p-5" role="status">
           <CheckCircle2 className="mb-2 h-6 w-6 text-primary" aria-hidden="true" />
-          <p className="font-bold text-secondary dark:text-white">Test erfolgreich.</p>
-          <p className="mt-1 text-sm">Die Vorschau hat keine Daten gespeichert oder versendet.</p>
+          <p className="font-bold text-secondary dark:text-white">{academyInquiryEnabled ? 'Vielen Dank für deine Anfrage!' : 'Test erfolgreich.'}</p>
+          <p className="mt-1 text-sm">
+            {academyInquiryEnabled ? 'Das Akademie-Team erhält deine Anfrage und meldet sich per E-Mail bei dir.' : 'In der Vorschau wurde der E-Mail-Versand simuliert. Deine Angaben wurden nicht versendet.'}
+          </p>
         </div>
       ) : (
         <>
-          <p className="mb-4 text-sm">Vorschau des Formulars. Verwende zum Testen bitte Beispieldaten.</p>
-          {course && (
-            <p className="mb-4 rounded-2xl bg-primary/10 p-3 text-sm font-semibold text-secondary dark:text-white">
-              Modul {course.id} · {course.title}<br />{courseDate(course)}
+          <p className="mb-4 text-sm">
+            {inhouse
+              ? 'Beschreibe kurz, wofür sich dein Team interessiert. Die Akademie meldet sich per E-Mail bei dir.'
+              : 'Merke dein Interesse an einer Fortbildung unverbindlich vor. Die Akademie meldet sich per E-Mail bei dir.'}
+          </p>
+          {!academyInquiryEnabled && (
+            <p className="mb-4 rounded-xl bg-primary/10 p-3 text-xs font-medium text-secondary dark:text-white">
+              Vorschau des Formulars. Verwende zum Testen bitte Beispieldaten. Der E-Mail-Versand wird simuliert.
             </p>
           )}
-          <form onSubmit={submitDemo} className="space-y-4">
+          <form onSubmit={submitInquiry} className="space-y-4">
+            {!inhouse && !initialCourse && (
+              <label className="block min-w-0 text-sm font-semibold">
+                Gewünschtes Modul (optional)
+                <select
+                  className="mt-1 min-h-11 w-full min-w-0 rounded-xl border border-border bg-light px-3 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-primary"
+                  value={selectedCourseId}
+                  onChange={(event) => setSelectedCourseId(event.target.value)}
+                >
+                  <option value="">Allgemeines Interesse</option>
+                  {programme.courses.map((item) => (
+                    <option key={item.id} value={item.id}>Modul {item.id} · {item.title}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {course && (
+              <p className="rounded-2xl bg-primary/10 p-3 text-sm font-semibold text-secondary dark:text-white">
+                Modul {course.id} · {course.title}<br />{courseDate(course)}
+              </p>
+            )}
             <label className="block text-sm font-semibold">
               {inhouse ? 'Praxis oder Einrichtung' : 'Name'}
-              <input autoComplete="off" required className="mt-1 w-full rounded-xl border border-border bg-light px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-primary" />
+              <input name="name" autoComplete={academyInquiryEnabled ? 'name' : 'off'} maxLength={160} required className="mt-1 w-full rounded-xl border border-border bg-light px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-primary" />
             </label>
             <label className="block text-sm font-semibold">
               E-Mail-Adresse
-              <input type="email" autoComplete="off" required className="mt-1 w-full rounded-xl border border-border bg-light px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-primary" />
+              <input name="email" type="email" autoComplete={academyInquiryEnabled ? 'email' : 'off'} maxLength={254} required className="mt-1 w-full rounded-xl border border-border bg-light px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-primary" />
             </label>
             {inhouse && (
               <label className="block text-sm font-semibold">
                 Wofür interessiert sich dein Team?
-                <textarea rows={3} className="mt-1 w-full rounded-xl border border-border bg-light px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-primary" />
+                <textarea name="message" rows={3} maxLength={2000} className="mt-1 w-full rounded-xl border border-border bg-light px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-primary" />
               </label>
             )}
-            <button type="submit" className="btn-secondary w-full">Test abschließen</button>
+            <div className="hidden" aria-hidden="true">
+              <input name="_website" tabIndex={-1} autoComplete="off" />
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <input id="academy-privacy" name="privacyAccepted" type="checkbox" required className="mt-1 size-4 shrink-0 accent-primary" />
+              <label htmlFor="academy-privacy">
+                Ich habe die <a href="/datenschutz/" target="_blank" rel="noopener noreferrer" className="font-semibold underline">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu.
+              </label>
+            </div>
+            {academyInquiryEnabled && <TurnstileWidget key={turnstileKey} action="academy" size="compact" onTokenChange={setTurnstileToken} />}
+            {submitError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{submitError}</p>}
+            <button type="submit" className="btn-secondary w-full disabled:cursor-not-allowed disabled:opacity-70" disabled={isSubmitting || (academyInquiryEnabled && !turnstileToken)}>
+              {isSubmitting ? 'Wird gesendet …' : academyInquiryEnabled ? (inhouse ? 'Anfrage senden' : 'Interesse vormerken') : 'Test abschließen'}
+            </button>
           </form>
         </>
       )}
@@ -508,7 +603,7 @@ export default function Akademie() {
       {overlay?.kind === 'course' ? (
         <CourseDetails course={overlay.course} onInterest={showInterest} onClose={closeOverlay} />
       ) : overlay && (
-        <AcademyPreviewForm form={overlay} onClose={closeOverlay} />
+        <AcademyInquiryForm form={overlay} onClose={closeOverlay} />
       )}
     </>
   );

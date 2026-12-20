@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import AcademyBooklet from './AcademyBooklet';
 import programme from './akademie-data.json';
+import { academyInquiryEnabled } from './preview';
 
 const audiences = [
   { icon: Briefcase, title: 'Physiotherapeut:innen', text: 'Wähle die offenen Module, die zu deinen Fällen und deinem Arbeitsalltag passen.' },
@@ -111,7 +112,7 @@ const faqs = [
   ['Kann meine Praxis die Rechnung übernehmen?', 'Im geplanten Ablauf kannst du bei der Anmeldung die Rechnungsadresse deiner Praxis oder Klinik angeben.'],
   ['Was passiert, wenn ein Modul ausfällt?', 'Ein Modul ist ab sechs Teilnehmenden geplant. Für eine Absage durch den Veranstalter sieht der Entwurf die vollständige Rückerstattung vor. Die Teilnahmebedingungen werden noch abgestimmt.'],
   ['Wie bekomme ich den ermäßigten Preis?', 'Der Tarif für Schüler:innen und Studierende setzt einen gültigen Nachweis deiner Schule oder Hochschule voraus.'],
-  ['Wie melde ich mich an?', 'Du kannst in dieser Vorschau die Kursauswahl und das Vormerken ausprobieren. Die Anmeldung öffnet nach Freigabe der Termine und Teilnahmebedingungen.'],
+  ['Wie melde ich mich an?', academyInquiryEnabled ? 'Merke dein Interesse an einem Modul mit deinem Namen und deiner E-Mail-Adresse unverbindlich vor. Die Akademie erhält deine Anfrage und meldet sich bei dir. Die Anmeldung öffnet nach Freigabe der Termine und Teilnahmebedingungen.' : 'Du kannst in dieser Vorschau die Kursauswahl und das Vormerken ausprobieren. Später geht deine unverbindliche Vormerkung mit deinen Kontaktdaten und dem gewählten Modul per E-Mail an die Akademie. Die Anmeldung öffnet nach Freigabe der Termine und Teilnahmebedingungen.'],
 ];
 
 export function AcademyPractice() {

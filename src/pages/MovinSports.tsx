@@ -63,6 +63,7 @@ const faqs = [
   ['Was passiert, wenn ich noch nicht grün bin?', 'Dann weißt du genau, woran du arbeiten musst. Du bekommst drei Trainingsschwerpunkte und wir testen in 2 bis 4 Wochen erneut.'],
   ['Ersetzt der Test die ärztliche Freigabe?', 'Nein. Der Test liefert Messwerte für eine gute Entscheidung. Die triffst du gemeinsam mit uns und deiner Ärztin oder deinem Arzt.'],
   ['Wo finden die Tests statt?', 'Movin Check, Verlaufstest und Return to Sport Test bieten wir am Lorettoberg und am Mooswald an, jeweils in festen Testwochen. Den Return to Competition Test und den Team Check machen wir am Mooswald, dort steht der Skillcourt.'],
+  ['Wir möchten uns als Sportmannschaft testen lassen. Wie funktioniert das?', 'Wir erstellen euch anhand der Sportart und euren Zielen ein individuelles Angebot. Am Ende stehen individuelle Analysen, Teamauswertung und Trainingsempfehlungen.'],
   ['Was passiert mit meinen Daten?', 'Deine Messwerte speichern wir unter einem Kürzel statt unter deinem Namen. Die Zuordnung kennt nur deine Praxis.'],
 ];
 
@@ -120,19 +121,28 @@ export default function MovinSports() {
       </div>
       <nav aria-label="Auf dieser Sports-Seite" className="border-b border-border bg-white dark:bg-[#0d122b]">
         <div className="container-custom flex flex-wrap gap-x-5 gap-y-1 py-2">
-          {[['fuer-wen', 'Für wen'], ['tests', 'Tests und Preise'], ['ablauf', 'Ablauf'], ['messung', 'Was wir messen'], ['teams', 'Teams'], ['faq', 'FAQ'], ['kontakt', 'Kontakt']].map(([id, label]) => <a key={id} href={'#' + id} className="inline-flex min-h-10 items-center text-sm font-semibold text-secondary hover:text-primary hover:underline dark:text-white">{label}</a>)}
+          {[['fuer-wen', 'Für wen'], ['video', 'Video'], ['tests', 'Tests und Preise'], ['ablauf', 'Ablauf'], ['messung', 'Was wir messen'], ['teams', 'Teams'], ['faq', 'FAQ'], ['kontakt', 'Kontakt']].map(([id, label]) => <a key={id} href={'#' + id} className="inline-flex min-h-10 items-center text-sm font-semibold text-secondary hover:text-primary hover:underline dark:text-white">{label}</a>)}
         </div>
       </nav>
 
       <section id="fuer-wen" className="section-padding scroll-mt-24 bg-white dark:bg-[#070913]">
         <div className="container-custom">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div className="max-w-3xl">
+          <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+            <div className="min-w-0 max-w-3xl">
               <p className="mb-2 text-sm font-bold uppercase tracking-widest text-secondary dark:text-primary-light">Für wen</p>
               <h2>Ein Angebot, <span className="text-gradient-teal-mint">drei Wege zurück</span></h2>
               <p className="mt-3">Gleiche Messgeräte, gleiche Tests an jedem Standort. Was wir daraus machen, richtet sich nach deinem Ziel.</p>
+              <a href="#tests" className="btn-outline mt-5 gap-2 px-5 py-2.5">Alle Tests ansehen <ArrowRight className="size-4" aria-hidden="true" /></a>
             </div>
-            <a href="#tests" className="btn-outline gap-2 px-5 py-2.5">Alle Tests ansehen <ArrowRight className="size-4" aria-hidden="true" /></a>
+            <section id="video" aria-labelledby="sports-video-heading" className="card-base min-w-0 scroll-mt-24 p-4 sm:p-5">
+              <h3 id="sports-video-heading" className="mb-4 text-xl sm:text-2xl">MOVIN Sports im Video</h3>
+              <div className="overflow-hidden rounded-2xl bg-[#0a0f4d]">
+                <video controls playsInline preload="none" poster="/images/sports/movin-sports-video-poster.webp" aria-label="MOVIN Sports – Vorstellung der Tests" className="block aspect-video w-full">
+                  <source src="/videos/sports/movin-sports-homepage.mp4" type="video/mp4" />
+                  Dein Browser unterstützt dieses Video nicht. <a href="/videos/sports/movin-sports-homepage.mp4">Video öffnen</a>.
+                </video>
+              </div>
+            </section>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {audiences.map(item => (
