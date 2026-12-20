@@ -19,9 +19,9 @@ const stages = [
 ];
 
 const audiences = [
-  { title: 'Alltag und Beruf', text: 'Nach Knie- oder Hüftprothese, bei Arthrose, nach einem Bruch oder mit Rückenbeschwerden im Job. Du willst wissen, ob es für deinen Alltag und deine Arbeit reicht.', tags: 'Return to Walk · Return to Work', image: '/images/standorte/mooswald/mooswald-gallery-3.webp', alt: 'Medizinisches Training an einem Kraftgerät im Mooswald' },
-  { title: 'Nach OP oder Verletzung', text: 'Kreuzband, Meniskus, Sprunggelenk, Oberschenkel, Leiste oder Schulter. Wir begleiten dich mit Zwischentests bis zurück in Training und Wettkampf.', tags: 'Return to Run · Return to Sport · Return to Competition', image: '/images/training/skillcourt-reha-stability-test-mann.webp', alt: 'Stabilitätstest auf dem Skillcourt' },
-  { title: 'Teams und Vereine', text: 'Der Team Check zeigt in rund 15 Minuten pro Person, wo Ihr Team steht. Am Mooswald, zum Beispiel vor der Saison oder in der Pause.', tags: 'Team Check · Preis auf Anfrage', image: '/images/training/skillcourt-dual-task-mann-original.webp', alt: 'Athlet beim Reaktionstraining auf dem Skillcourt' },
+  { title: 'Alltag und Beruf', text: 'Nach Knie- oder Hüftprothese, bei Arthrose, nach einem Bruch oder mit Rückenbeschwerden im Job. Du willst wissen, ob es für deinen Alltag und deine Arbeit reicht.', tags: 'Return to Walk · Return to Work', image: '/images/sports/sports-alltag-beruf.webp', alt: 'Patientin beim Aufstehtest mit physiotherapeutischer Begleitung' },
+  { title: 'Nach OP oder Verletzung', text: 'Kreuzband, Meniskus, Sprunggelenk, Oberschenkel, Leiste oder Schulter. Wir begleiten dich mit Zwischentests bis zurück in Training und Wettkampf.', tags: 'Return to Run · Return to Sport · Return to Competition', image: '/images/sports/sports-reha-verletzung.webp', alt: 'Sportler beim Einbein-Stabilitätstest auf einer Messplatte' },
+  { title: 'Teams und Vereine', text: 'Der Team Check zeigt in rund 15 Minuten pro Person, wo Ihr Team steht. Am Mooswald, zum Beispiel vor der Saison oder in der Pause.', tags: 'Team Check · Preis auf Anfrage', image: '/images/sports/sports-teams-vereine.webp', alt: 'Sportgruppe bei einem begleiteten Agilitätstest' },
 ];
 
 const measurements = [
@@ -147,11 +147,12 @@ export default function MovinSports() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {audiences.map(item => (
               <article key={item.title} className="card-base overflow-hidden">
-                <img src={item.image} alt={item.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
+                <img src={item.image} alt={item.alt} width={1280} height={800} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
                 <div className="p-5 sm:p-6"><h3 className="text-xl">{item.title}</h3><p className="mt-3 text-sm leading-relaxed">{item.text}</p><p className="mt-4 text-sm font-semibold text-secondary dark:text-primary-light">{item.tags}</p></div>
               </article>
             ))}
           </div>
+          <p className="mt-3 text-right text-xs text-slate-500 dark:text-slate-400">Symbolbilder (KI-generiert)</p>
         </div>
       </section>
 
