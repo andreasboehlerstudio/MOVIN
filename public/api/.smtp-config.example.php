@@ -13,4 +13,6 @@ return [
     'career_receiver' => 'daniel.klein@movin-freiburg.de',
     'anamnese_receiver' => 'anamnesebogen@movin-freiburg.de',
     'academy_receiver' => '', // Set only to the confirmed Academy inquiry address.
+    'sports_lorettoberg_receiver' => '',
+    'sports_mooswald_receiver' => '',
 ];

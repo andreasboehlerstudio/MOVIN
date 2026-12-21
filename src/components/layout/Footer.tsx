@@ -3,7 +3,7 @@ import { Facebook, Instagram, MapPin, Phone, Mail } from 'lucide-react';
 import Logo from '../common/Logo';
 import { getYearsOfExperience } from '../../data/companyInfo';
 
-export default function Footer() {
+export default function Footer({ sportsInquiry = false }: { sportsInquiry?: boolean }) {
   const currentYear = new Date().getFullYear();
   const years = getYearsOfExperience();
 
@@ -118,10 +118,17 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:kontakt@movin-freiburg.de" className="flex items-center gap-3 text-blue-tint/80 hover:text-white transition-colors">
-                  <Mail className="w-5 h-5 text-primary" />
-                  <span>kontakt@movin-freiburg.de</span>
-                </a>
+                {sportsInquiry ? (
+                  <a href="#kontakt" className="flex items-center gap-3 text-blue-tint/80 hover:text-white transition-colors">
+                    <Mail className="w-5 h-5 text-primary" />
+                    <span>Sports-Anfrageformular</span>
+                  </a>
+                ) : (
+                  <a href="mailto:kontakt@movin-freiburg.de" className="flex items-center gap-3 text-blue-tint/80 hover:text-white transition-colors">
+                    <Mail className="w-5 h-5 text-primary" />
+                    <span>kontakt@movin-freiburg.de</span>
+                  </a>
+                )}
               </li>
             </ul>
             <div className="mt-4 flex flex-col gap-2">

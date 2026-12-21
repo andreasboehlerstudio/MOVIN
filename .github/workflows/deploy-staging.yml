@@ -54,6 +54,7 @@ jobs:
           VITE_MOVIN_AKADEMIE_PREVIEW: 'true'
           VITE_ACADEMY_INQUIRY_ENABLED: 'false'
           VITE_MOVIN_SPORTS_PREVIEW: 'true'
+          VITE_SPORTS_INQUIRY_ENABLED: 'false'
           VITE_ACADEMY_INSTAGRAM_FEED_URL: ${{ vars.VITE_ACADEMY_INSTAGRAM_FEED_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
         run: npm run build
@@ -92,6 +93,8 @@ jobs:
               'career_backup_receiver' => base64_decode('$(encode "${CAREER_BACKUP_RECEIVER_EMAIL:-}")'),
               'anamnese_receiver' => base64_decode('$(encode "${ANAMNESE_RECEIVER_EMAIL:-anamnesebogen@movin-freiburg.de}")'),
               'academy_receiver' => '',
+              'sports_lorettoberg_receiver' => '',
+              'sports_mooswald_receiver' => '',
               'turnstile_secret' => base64_decode('$(encode "${TURNSTILE_SECRET_KEY:-}")'),
           ];
           PHP

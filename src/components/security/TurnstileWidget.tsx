@@ -53,7 +53,7 @@ function loadTurnstile(): Promise<void> {
 }
 
 type TurnstileWidgetProps = {
-  action: 'contact' | 'career' | 'anamnese' | 'academy';
+  action: 'contact' | 'career' | 'anamnese' | 'academy' | 'sports';
   onTokenChange: (token: string) => void;
   size?: TurnstileOptions['size'];
 };

@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router';
 import { academyPreviewEnabled } from '../../features/academy/preview';
+import { sportsPreviewEnabled } from '../../features/sports/preview';
 import Header from './Header';
 import Footer from './Footer';
 import AIChatbot from './AIChatbot';
@@ -24,6 +25,7 @@ function FloatingCTA() {
 export default function Layout() {
   const { pathname } = useLocation();
   const isAcademy = academyPreviewEnabled && /^\/akademie\/?$/.test(pathname);
+  const isSports = sportsPreviewEnabled && /^\/training\/movin-sports\/?$/.test(pathname);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -31,7 +33,7 @@ export default function Layout() {
       <main className="flex-grow pt-[80px]">
         <Outlet />
       </main>
-      <Footer />
+      <Footer sportsInquiry={isSports} />
       {!isAcademy && <FloatingCTA />}
       {!isAcademy && <AIChatbot />}
     </div>

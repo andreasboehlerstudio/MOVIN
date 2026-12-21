@@ -51,6 +51,7 @@ jobs:
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
           VITE_ACADEMY_INQUIRY_ENABLED: ${{ secrets.ACADEMY_RECEIVER_EMAIL != '' && 'true' || 'false' }}
+          VITE_SPORTS_INQUIRY_ENABLED: 'true'
         run: npm run build
 
       - name: Create protected SMTP runtime configuration
@@ -67,6 +68,8 @@ jobs:
           CAREER_BACKUP_RECEIVER_EMAIL: ${{ secrets.CAREER_BACKUP_RECEIVER_EMAIL }}
           ANAMNESE_RECEIVER_EMAIL: ${{ secrets.ANAMNESE_RECEIVER_EMAIL }}
           ACADEMY_RECEIVER_EMAIL: ${{ secrets.ACADEMY_RECEIVER_EMAIL }}
+          SPORTS_LORETTOBERG_RECEIVER_EMAIL: ${{ secrets.SPORTS_LORETTOBERG_RECEIVER_EMAIL }}
+          SPORTS_MOOSWALD_RECEIVER_EMAIL: ${{ secrets.SPORTS_MOOSWALD_RECEIVER_EMAIL }}
           TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
         shell: bash
         run: |
@@ -88,6 +91,8 @@ jobs:
               'career_backup_receiver' => base64_decode('$(encode "${CAREER_BACKUP_RECEIVER_EMAIL:-}")'),
               'anamnese_receiver' => base64_decode('$(encode "${ANAMNESE_RECEIVER_EMAIL:-anamnesebogen@movin-freiburg.de}")'),
               'academy_receiver' => base64_decode('$(encode "${ACADEMY_RECEIVER_EMAIL:-}")'),
+              'sports_lorettoberg_receiver' => base64_decode('$(encode "${SPORTS_LORETTOBERG_RECEIVER_EMAIL:-kontakt@movin-freiburg.de}")'),
+              'sports_mooswald_receiver' => base64_decode('$(encode "${SPORTS_MOOSWALD_RECEIVER_EMAIL:-physiotherapie.mooswald@movin-freiburg.de}")'),
               'turnstile_secret' => base64_decode('$(encode "${TURNSTILE_SECRET_KEY:-}")'),
           ];
           PHP

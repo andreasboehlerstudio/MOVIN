@@ -1,13 +1,21 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Activity, ArrowRight, CheckCircle2, ChevronDown, ClipboardCheck, Dumbbell, Footprints, Mail, MapPin, Phone, Target, Users } from 'lucide-react';
+import { Activity, ArrowRight, CheckCircle2, ChevronDown, ClipboardCheck, Dumbbell, Footprints, MapPin, Phone, Target, Users } from 'lucide-react';
 import SEO from '../components/seo/SEO';
+import SportsInquiryForm from '../features/sports/SportsInquiryForm';
 
 const tests = [
   { id: 'test-movin-check', title: 'Movin Check', goal: 'Return to Walk und Work', description: 'Du willst nach einer Operation oder Verletzung wieder sicher gehen, Treppen steigen oder arbeiten. Wir messen Kraft beider Seiten, Beweglichkeit, Gleichgewicht und die Alltagsbewegung, auf die es dir ankommt.', duration: '30 Minuten', location: 'Lorettoberg, Mooswald', price: 60, icon: Footprints },
   { id: 'test-verlauf', title: 'Verlaufstest', goal: 'Return to Run', description: 'Du bist mitten in der Reha und willst wissen: Darf ich wieder laufen und springen? Wir messen Kraft beider Seiten, Beweglichkeit, Gleichgewicht und deine Beinachse im Video.', duration: '45 Minuten', location: 'Lorettoberg, Mooswald', price: 90, icon: Activity },
   { id: 'test-return-to-sport', title: 'Return to Sport Test', goal: 'Return to Sport', description: 'Du willst wieder voll ins Training einsteigen und wissen, ob dein Körper bereit ist. Wir messen Kraft, Sprungtests, Sprungkraft auf Messplatten und wie sicher du dich fühlst.', duration: '90 Minuten', location: 'Lorettoberg, Mooswald', price: 200, icon: Dumbbell },
   { id: 'test-return-to-competition', title: 'Return to Competition Test', goal: 'Return to Competition', description: 'Du spielst im Verein oder im Wettkampf und willst wissen, ob du unter Druck bereit bist. Wir messen Sprünge unter Ermüdung, Sprint und Reaktion auf dem Skillcourt, auch mit Ablenkung wie im Spiel.', duration: '90 Minuten', location: 'Mooswald', price: 250, icon: Target },
+];
+
+const inquiryOptions = [
+  { id: 'beratung', title: 'Ich möchte beraten werden' },
+  ...tests.map(({ id, title, location }) => ({ id, title, mooswaldOnly: location === 'Mooswald' })),
+  { id: 'paket-comeback', title: 'Paket Comeback' },
+  { id: 'team-check', title: 'Team Check / Mannschaft', mooswaldOnly: true },
 ];
 
 const stages = [
@@ -42,7 +50,7 @@ const report = [
 ] as const;
 
 const steps = [
-  ['Termin anfragen', 'An der Rezeption deines Standorts, telefonisch oder per Mail. Wir sagen dir, welcher Test gerade passt. Die Tests laufen in festen Testwochen.'],
+  ['Termin anfragen', 'Über das Anfrageformular, an der Rezeption deines Standorts oder telefonisch. Wir sagen dir, welcher Test gerade passt. Die Tests laufen in festen Testwochen.'],
   ['Fragebogen ausfüllen', 'Mit der Terminbestätigung bekommst du den Link zu deinem Fragebogen. Du füllst ihn vorab online aus, das dauert etwa 10 Minuten.'],
   ['Test machen', 'Bring Sportkleidung, Sportschuhe und, falls vorhanden, deinen OP-Bericht mit. Wir messen immer zuerst die gesunde Seite.'],
   ['Ergebnis besprechen', 'Du bekommst einen verständlichen Bericht mit Ampel und drei Trainingsschwerpunkten. Auf Wunsch auch für deine Ärztin, deinen Arzt oder dein Trainerteam.'],
@@ -68,11 +76,12 @@ const faqs = [
 ];
 
 const locations = [
-  { name: 'Lorettoberg', address: 'Mercystraße 14, 79100 Freiburg', offer: 'Movin Check, Verlaufstest, Return to Sport Test', phone: '+49 761 707 33 66', tel: '+497617073366', email: 'kontakt@movin-freiburg.de', path: '/standorte/physiotherapie-freiburg-lorettoberg/' },
-  { name: 'Mooswald', address: 'Wirthstraße 9, 79110 Freiburg', offer: 'alle Tests, Return to Competition Test, Team Check', phone: '+49 761 707 33 77', tel: '+497617073377', email: 'physiotherapie.mooswald@movin-freiburg.de', path: '/standorte/physiotherapie-freiburg-mooswald/' },
+  { name: 'Lorettoberg', address: 'Mercystraße 14, 79100 Freiburg', offer: 'Movin Check, Verlaufstest, Return to Sport Test', phone: '+49 761 707 33 66', tel: '+497617073366', path: '/standorte/physiotherapie-freiburg-lorettoberg/' },
+  { name: 'Mooswald', address: 'Wirthstraße 9, 79110 Freiburg', offer: 'alle Tests, Return to Competition Test, Team Check', phone: '+49 761 707 33 77', tel: '+497617073377', path: '/standorte/physiotherapie-freiburg-mooswald/' },
 ];
 
 export default function MovinSports() {
+  const [inquiryTest, setInquiryTest] = useState('beratung');
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
     target?.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -240,7 +249,7 @@ export default function MovinSports() {
             </div>
           </div>
           <article className="card-base p-6 sm:p-8"><h3 className="text-2xl">So läuft der Team Check</h3><div className="mt-5 grid gap-3 sm:grid-cols-3"><div className="rounded-xl bg-light p-3"><strong>ca. 15 min</strong><p className="text-sm">pro Person</p></div><div className="rounded-xl bg-light p-3"><strong>Mooswald</strong><p className="text-sm">mit Skillcourt</p></div><div className="rounded-xl bg-light p-3"><strong>auf Anfrage</strong><p className="text-sm">Preis je Teamgröße</p></div></div>
-            <ul className="mt-6 space-y-3">{teamChecks.map(check => <li key={check} className="flex items-start gap-2 text-sm"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary-hover dark:text-primary-light" aria-hidden="true" />{check}</li>)}</ul><a href="#kontakt" className="btn-secondary mt-6 gap-2">Team Check anfragen <ArrowRight className="size-4" aria-hidden="true" /></a>
+            <ul className="mt-6 space-y-3">{teamChecks.map(check => <li key={check} className="flex items-start gap-2 text-sm"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary-hover dark:text-primary-light" aria-hidden="true" />{check}</li>)}</ul><a href="#kontakt" className="btn-secondary mt-6 gap-2" onClick={() => setInquiryTest('team-check')}>Team Check anfragen <ArrowRight className="size-4" aria-hidden="true" /></a>
           </article>
         </div>
       </section>
@@ -252,16 +261,37 @@ export default function MovinSports() {
       </section>
 
       <section id="kontakt" className="scroll-mt-24 bg-gradient-to-br from-mint/60 to-blue-tint/70 py-12 md:py-16 dark:from-primary/10 dark:to-secondary/20">
-        <div className="container-custom"><h2>Kontakt</h2><p className="mt-3 max-w-3xl">Movin Sports ist das Testangebot von MOVIN Physiotherapie: messen, verstehen, gezielt zurück in Alltag, Beruf und Sport.</p><h3 className="mt-6 text-xl">Testorte</h3>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {locations.map(item => <article key={item.name} className="card-base p-5 sm:p-6"><h3 className="flex items-center gap-2 text-xl"><MapPin className="size-5 shrink-0 text-primary-hover dark:text-primary-light" aria-hidden="true" />{item.name}</h3><p className="mt-2 text-sm">{item.address}</p><p className="mt-3 text-sm font-semibold">{item.offer}</p><div className="mt-4 space-y-3 text-sm"><a className="flex items-center gap-2 font-semibold text-secondary underline hover:text-primary dark:text-primary-light" href={'tel:' + item.tel}><Phone className="size-4 shrink-0" aria-hidden="true" />{item.phone}</a><a className="flex items-start gap-2 break-all font-semibold text-secondary underline hover:text-primary dark:text-primary-light" href={'mailto:' + item.email + '?subject=MOVIN%20Sports%20Anfrage'}><Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{item.email}</a><Link to={item.path} className="inline-flex items-center gap-1 underline">Zum Standort <ArrowRight className="size-4" aria-hidden="true" /></Link></div></article>)}
+        <div className="container-custom">
+          <h2>Kontakt</h2>
+          <p className="mt-3 max-w-3xl">Movin Sports ist das Testangebot von MOVIN Physiotherapie: messen, verstehen, gezielt zurück in Alltag, Beruf und Sport.</p>
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
+            <SportsInquiryForm options={inquiryOptions} test={inquiryTest} onTestChange={setInquiryTest} />
+            <div className="min-w-0">
+              <h3 className="text-xl">Testorte</h3>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                {locations.map((item) => (
+                  <article key={item.name} className="card-base p-5 sm:p-6">
+                    <h3 className="flex items-center gap-2 text-xl"><MapPin className="size-5 shrink-0 text-primary-hover dark:text-primary-light" aria-hidden="true" />{item.name}</h3>
+                    <p className="mt-2 text-sm">{item.address}</p>
+                    <p className="mt-3 text-sm font-semibold">{item.offer}</p>
+                    <div className="mt-4 space-y-3 text-sm">
+                      <a className="flex items-center gap-2 font-semibold text-secondary underline hover:text-primary dark:text-primary-light" href={'tel:' + item.tel}><Phone className="size-4 shrink-0" aria-hidden="true" />{item.phone}</a>
+                      <Link to={item.path} className="inline-flex items-center gap-1 underline">Zum Standort <ArrowRight className="size-4" aria-hidden="true" /></Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <Link className="font-semibold underline" to="/leistungen/sportphysiotherapie/">Sportphysiotherapie</Link>
+                <Link className="font-semibold underline" to="/">Zur MOVIN Startseite →</Link>
+              </div>
+            </div>
           </div>
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm"><Link className="font-semibold underline" to="/leistungen/sportphysiotherapie/">Sportphysiotherapie</Link><Link className="font-semibold underline" to="/">Zur MOVIN Startseite →</Link></div>
         </div>
       </section>
 
       <section className="cta-footer-gradient py-14 text-white md:py-18">
-        <div className="container-custom text-center"><h2 className="text-white">Bereit für deinen nächsten Schritt?</h2><p className="mx-auto mt-4 max-w-xl text-white/90">Frag deinen Test an der Rezeption, telefonisch oder per Mail an. Wir sagen dir, welcher Test gerade zu dir passt.</p><a href="#kontakt" className="btn-primary mt-7 gap-2">Jetzt Termin anfragen <ArrowRight className="size-4" aria-hidden="true" /></a></div>
+        <div className="container-custom text-center"><h2 className="text-white">Bereit für deinen nächsten Schritt?</h2><p className="mx-auto mt-4 max-w-xl text-white/90">Frag deinen Test über das Anfrageformular, an der Rezeption oder telefonisch an. Wir sagen dir, welcher Test gerade zu dir passt.</p><a href="#kontakt" className="btn-primary mt-7 gap-2">Jetzt Termin anfragen <ArrowRight className="size-4" aria-hidden="true" /></a></div>
       </section>
     </>
   );
